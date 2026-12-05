@@ -1,3 +1,4 @@
+import { LifecyclePage } from './features/lifecycle/Lifecycle';
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
@@ -99,6 +100,8 @@ export const AppContent: React.FC = () => {
           <Route path="/work/strategic-communications-meghalaya" element={<MeghalayaStrategicCommunicationsPage />} />
           <Route path="/work/hyderabad-political-intelligence" element={<HyderabadPoliticalIntelligencePage />} />
           <Route path="/work/quick-us-growth" element={<QuickUSGrowthPage />} />
+          <Route path="/work/email-lifecycle" element={<LifecyclePage key="hubspot" platform="hubspot" />} />
+          <Route path="/work/klaviyo-lifecycle" element={<LifecyclePage key="klaviyo" platform="klaviyo" />} />
           <Route path="/work/:id" element={<ProjectDetailPage />} />
           <Route path="/director-os" element={<DirectorOSPage />} />
           <Route path="/lab" element={<LabPage />} />

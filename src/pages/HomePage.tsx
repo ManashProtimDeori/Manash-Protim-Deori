@@ -1,3 +1,4 @@
+import { LifecycleCards } from '../features/lifecycle/Lifecycle';
 import { SelectedAnalyticsWork } from '../components/home/SelectedAnalyticsWork';
 import React from 'react';
 import { Hero } from '../components/home/Hero';
@@ -16,6 +17,7 @@ export const HomePage: React.FC = () => {
     <div className="home-apple-shell">
       <HomeMotionWall />
       <Hero />
+      <LifecycleCards />
       <SelectedAnalyticsWork />
       <MarketingDirectorOS />
       <FeaturedWork />

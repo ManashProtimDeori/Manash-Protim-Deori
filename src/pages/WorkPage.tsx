@@ -1,3 +1,4 @@
+import { LifecycleCards } from '../features/lifecycle/Lifecycle';
 import { SelectedAnalyticsWork } from '../components/home/SelectedAnalyticsWork';
 import { normalizeHeadline } from '../utils/headline';
 import React, { useState, useMemo } from 'react';
@@ -130,6 +131,8 @@ export const WorkPage: React.FC = () => {
           </select>
         </div>
       </div>
+
+      {['All', 'Marketing', 'Automation'].includes(currentCategory) && <LifecycleCards query={searchQuery} />}
 
       {/* Featured, reproducible US SaaS acquisition assignment */}
       <div className="mb-12 border border-amber-400/30 rounded-lg p-6 md:p-8 bg-neutral-900/40">
