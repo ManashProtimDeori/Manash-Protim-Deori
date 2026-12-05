@@ -1,10 +1,4 @@
-import { MarketingIntelligenceCanvas } from '../visualizations/MarketingIntelligenceCanvas';
-
-/** One uniform animated marketing-intelligence scene behind every homepage section. */
+/** Quiet, original twilight landscape behind the existing homepage content. */
 export function HomeMotionWall() {
-  return (
-    <div className="home-motion-wall" aria-hidden="true">
-      <MarketingIntelligenceCanvas />
-    </div>
-  );
+  return <div className="home-motion-wall" aria-hidden="true" />;
 }
