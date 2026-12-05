@@ -6,12 +6,13 @@
   color: white;
 }
 
-.shillong-footer::before {
+.site-footer-premium.shillong-footer::before {
+  display: block !important;
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(5, 10, 17, .83), rgba(5, 10, 17, .65) 65%, rgba(5, 10, 17, .76)), url("/media/shillong-centre-point.webp") center 61% / cover no-repeat;
+  background: linear-gradient(90deg, rgba(5, 10, 17, .72), rgba(5, 10, 17, .38) 65%, rgba(5, 10, 17, .62)), url("/media/shillong-centre-point.webp") center 61% / cover no-repeat;
 }
 
 @media (prefers-reduced-motion: no-preference) {
