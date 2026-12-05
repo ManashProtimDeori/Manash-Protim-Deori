@@ -1,6 +1,6 @@
 import { SelectedAnalyticsWork } from '../components/home/SelectedAnalyticsWork';
 import React from 'react';
-import { Hero } from '../components/home/Hero';
+import { Hero, HomeCapabilities } from '../components/home/Hero';
 import { HomeMotionWall } from '../components/home/HomeMotionWall';
 import { useHomeCardTilt } from '../hooks/useHomeCardTilt';
 import { MarketingDirectorOS } from '../components/home/MarketingDirectorOS';
@@ -17,6 +17,7 @@ export const HomePage: React.FC = () => {
       <HomeMotionWall />
       <Hero />
       <SelectedAnalyticsWork />
+      <HomeCapabilities />
       <MarketingDirectorOS />
       <FeaturedWork />
       <InteractiveToolsPreview />

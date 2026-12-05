@@ -21,9 +21,8 @@ export const Hero: React.FC = () => {
       <div className="apple-hero-copy">
         <div className="apple-hero-edit"><EditButton type="siteConfig" item={siteConfig} /></div>
 
-        <span className="apple-kicker">Marketing · Analytics · AI systems</span>
-
         <h1 id="home-title">{siteConfig.name}</h1>
+        <p className="hero-expertise">Marketing · Analytics · AI systems</p>
 
         <InlineEditable
           as="p"
@@ -35,7 +34,8 @@ export const Hero: React.FC = () => {
         <p className="apple-hero-tagline">{siteConfig.tagline}</p>
 
         <div className="apple-hero-actions">
-          <Link to="/work" className="apple-button apple-button-primary">Explore work</Link>
+          <a href="#selected-analytics-work" className="apple-button apple-button-primary">Explore selected work</a>
+          <Link to="/work" className="apple-text-link">All work</Link>
           <a
             href={import.meta.env.VITE_MARKETING_INTELLIGENCE_URL || 'https://marketing-intelligence-engine.vercel.app'}
             target="_blank"
@@ -50,6 +50,12 @@ export const Hero: React.FC = () => {
         <p className="apple-hero-location">{siteConfig.location} · {siteConfig.openStatus}</p>
       </div>
 
+    </section>
+  );
+};
+
+export const HomeCapabilities: React.FC = () => (
+  <section className="home-capabilities wide" aria-label="Professional capabilities">
       <div className="apple-capability-grid">
         {pillars.map((pillar, index) => (
           <Link to={pillar.href} className={'apple-capability-card apple-tone-' + (index + 1)} key={pillar.label}>
@@ -60,6 +66,5 @@ export const Hero: React.FC = () => {
           </Link>
         ))}
       </div>
-    </section>
-  );
-};
+  </section>
+);

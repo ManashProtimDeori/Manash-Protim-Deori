@@ -50,20 +50,7 @@
   filter:blur(30px);
 }
 .tools-premium-shell::after{
-  content:"";
-  position:absolute;
-  inset:180px 0 auto;
-  height:380px;
-  z-index:-3;
-  pointer-events:none;
-  opacity:.14;
-  background:
-    linear-gradient(90deg,color-mix(in srgb,var(--tool-line) 65%,transparent) 1px,transparent 1px),
-    linear-gradient(0deg,color-mix(in srgb,var(--tool-line) 65%,transparent) 1px,transparent 1px);
-  background-size:34px 34px;
-  transform:perspective(720px) rotateX(66deg) scale(1.1);
-  transform-origin:top center;
-  mask-image:linear-gradient(to bottom,black,transparent 86%);
+  content:none;
 }
 
 .tools-premium-header{

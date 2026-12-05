@@ -1,0 +1,26 @@
+/* Targeted homepage refinement: keep the existing identity, favor the work. */
+.home-apple-shell .apple-hero {min-height:auto;gap:0;padding-block:clamp(32px,5vw,64px) clamp(20px,3vw,36px)}
+.home-apple-shell .apple-hero .apple-hero-copy {padding:clamp(22px,4vw,48px);max-width:1040px;border-radius:16px;background:rgba(250,250,251,.94);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:1px solid var(--apple-border)}
+.dark .home-apple-shell .apple-hero .apple-hero-copy {background:rgba(16,20,27,.94);box-shadow:none}
+.home-apple-shell .apple-hero .apple-hero-copy h1 {font-size:clamp(1.65rem,4.5vw,4.25rem)!important;letter-spacing:-.035em!important;white-space:normal!important;margin-top:0!important;line-height:1.13!important;text-wrap:balance;overflow-wrap:anywhere}
+.home-apple-shell .hero-expertise {font-size:14px!important;line-height:1.5!important;color:var(--apple-secondary)!important;font-weight:600;margin:10px 0 0!important}
+.home-apple-shell .apple-hero .apple-hero-premise {margin-top:18px!important;font-size:clamp(1.25rem,2.1vw,1.9rem)!important;line-height:1.35!important;max-width:66ch;text-wrap:balance}
+.home-apple-shell .apple-hero .apple-hero-tagline {margin-top:12px!important;max-width:66ch}
+.home-apple-shell .apple-hero .apple-hero-actions {margin-top:22px;gap:12px;align-items:center}
+.home-apple-shell .apple-hero-actions a {min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.home-apple-shell .apple-hero-location {margin-top:14px!important;font-size:13px!important}
+.home-apple-shell .selected-analytics {padding-top:20px}
+.home-apple-shell .selected-analytics .selected-analytics-heading > div:first-child {max-width:100%;background:#fafafb;border:1px solid var(--apple-border);padding:clamp(20px,3vw,32px);border-radius:16px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.dark .home-apple-shell .selected-analytics .selected-analytics-heading > div:first-child {background:#151b23;box-shadow:none}
+.home-apple-shell .selected-analytics .selected-analytics-heading h2 {font-size:clamp(2rem,4vw,3.6rem)!important;line-height:1.12!important;letter-spacing:-.035em!important;margin:0}
+.home-apple-shell .selected-analytics .selected-analytics-heading p {max-width:68ch;margin-top:10px}
+.home-apple-shell .home-capabilities {padding-block:clamp(24px,4vw,48px)}
+.home-apple-shell .home-capabilities .apple-capability-grid {margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-apple-shell .home-capabilities .apple-capability-card {min-height:180px;border-radius:16px}
+.home-apple-shell .home-capabilities .apple-capability-card > strong {margin-top:28px}
+.site-header-premium .primary-nav-chevron {min-height:44px}
+.site-header-premium button:focus-visible,.site-header-premium a:focus-visible,.home-apple-shell .apple-hero a:focus-visible,.home-apple-shell .home-capabilities a:focus-visible {outline:3px solid #0d9488;outline-offset:3px}
+.dark .site-header-premium button:focus-visible,.dark .site-header-premium a:focus-visible,.dark .home-apple-shell .apple-hero a:focus-visible,.dark .home-apple-shell .home-capabilities a:focus-visible {outline-color:#5eead4}
+@media(max-width:900px){.home-apple-shell .home-capabilities .apple-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.home-apple-shell .apple-hero{padding-top:24px}.home-apple-shell .apple-hero .apple-hero-copy{padding:22px 16px}.home-apple-shell .apple-hero .apple-hero-copy h1{font-size:clamp(1.65rem,7.3vw,2.45rem)!important}.home-apple-shell .apple-hero .apple-hero-actions{gap:8px}.home-apple-shell .apple-hero .apple-hero-actions .apple-button{width:100%}.home-apple-shell .home-capabilities .apple-capability-grid{grid-template-columns:minmax(0,1fr)}.home-apple-shell .home-capabilities .apple-capability-card{min-height:150px}}
+@media(prefers-reduced-motion:reduce){.home-apple-shell .home-capabilities .apple-capability-card{transform:none!important}}

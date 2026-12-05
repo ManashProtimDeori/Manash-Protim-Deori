@@ -61,20 +61,19 @@ export const SelectedAnalyticsWork: React.FC = () => (
     <div className="wide">
       <div className="apple-section-heading selected-analytics-heading">
         <div>
-          <span className="apple-kicker">Selected work · Executive analytics</span>
-          <h2 id="selected-analytics-heading">Data into decisions.</h2>
+          <h2 id="selected-analytics-heading">Selected analytics work</h2>
           <p>Three case studies across marketing, operations and commercial strategy — with editable PowerPoint presentations, analytical reasoning and design critique.</p>
         </div>
       </div>
       <div className="selected-analytics-grid">
-        {cases.map((item) => {
+        {cases.map((item, index) => {
           const primary = item.slides.find(slide => slide.number === item.primary)!;
           const primaryPath = assetRoot + item.id + '/slide-' + primary.number + '.png';
           return (
             <article key={item.id} className="selected-analytics-card">
               <a className="selected-analytics-cover" href={primaryPath} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size slide: ' + item.title}>
-                <img src={primaryPath} alt={primary.alt} width={1600} height={900} decoding="async" />
-                <span className="selected-analytics-expand" aria-hidden="true"><ArrowUpRight size={15} /></span>
+                <img src={primaryPath} alt={primary.alt} width={1600} height={900} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+                <span className="selected-analytics-expand" aria-hidden="true"><ArrowUpRight size={16} /> Full slide</span>
               </a>
               <div className="selected-analytics-body">
                 <span className="selected-analytics-category">{item.category}</span>
