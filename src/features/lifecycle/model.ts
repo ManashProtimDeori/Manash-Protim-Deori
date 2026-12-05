@@ -15,7 +15,7 @@ export const cases = {
   },
   klaviyo: {
     title: 'A welcome series worth staying for',
-    company: 'NWN India Services', platform: 'Klaviyo', route: '/work/klaviyo-lifecycle',
+    company: '', platform: 'Klaviyo', route: '/work/klaviyo-lifecycle',
     intro: 'One subscriber wants the weekly edition. Another is ready for a local guide. See how preference, timing and signal quality change the next message.',
     question: 'A regional publishing team needs to personalize one campaign calendar without sending every edition to every subscriber.',
     role: 'Built segmented Klaviyo workflows, led seven people across copy, design and analytics, and owned pre-send QA and list hygiene.',

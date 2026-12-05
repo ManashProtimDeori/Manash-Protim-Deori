@@ -11,7 +11,7 @@ export function LifecycleCards({query=''}:{query?:string}) {
   if (!items.length) return null;
   return <section className="lc-index" aria-label="Email and lifecycle marketing case studies">
     <h2>Email &amp; lifecycle marketing</h2><div>{items.map(p=><article key={p}>
-      <small>{cases[p].platform} · {cases[p].company}</small><h3><Link to={cases[p].route}>{cases[p].title}</Link></h3><p>{cases[p].intro}</p><Link className="lc-go" to={cases[p].route}>{cases[p].action} →</Link>
+      <small>{[cases[p].platform, cases[p].company].filter(Boolean).join(' · ')}</small><h3><Link to={cases[p].route}>{cases[p].title}</Link></h3><p>{cases[p].intro}</p><Link className="lc-go" to={cases[p].route}>{cases[p].action} →</Link>
     </article>)}</div></section>;
 }
 
@@ -54,7 +54,7 @@ export function LifecyclePage({platform:p}:{platform:Platform}) {
  const checksList: [keyof Checks,string][]=[['consent','Permission current at send time'],['bounced','Address has hard bounced'],['tracking','Campaign UTM present']];
  if(p==='klaviyo') checksList.push(['recent','Received another email in the last 16 hours']);
  const other=p==='hubspot'?'klaviyo':'hubspot';
- return <article className={'lc-page lc-'+p}><header className="lc-head"><Link to="/work">← Selected work</Link><p>{c.platform} / {c.company}</p><h1>{c.title}</h1><p className="lc-intro">{c.intro}</p><a className="lc-start" href="#journey">Try the journey ↓</a></header>
+ return <article className={'lc-page lc-'+p}><header className="lc-head"><Link to="/work">← Selected work</Link><p>{[c.platform, c.company].filter(Boolean).join(' / ')}</p><h1>{c.title}</h1><p className="lc-intro">{c.intro}</p><a className="lc-start" href="#journey">Try the journey ↓</a></header>
  <div className="lc-wrap">
  {sample && <aside className="lc-lab"><h2>{messages[p][Number(sample)-1]?.destination || 'Email preferences'}</h2><p>{messages[p][Number(sample)-1]?.detail || 'This sample preference link opens the demonstration. In the simulator, clear permission at send time to see suppression.'}</p><Link to={c.route}>Return to the case study</Link></aside>}
  <section className="lc-block"><h2>The brief</h2><p>{c.question}</p><h3>My role</h3><p>{c.role}</p><dl className="lc-results">{c.metrics.map(([val,label])=><div key={label}><dt>{label}</dt><dd>{val}</dd></div>)}</dl><p className="lc-note">{c.context}</p></section>
