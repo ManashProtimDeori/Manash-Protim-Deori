@@ -6,9 +6,7 @@
   color: white;
 }
 
-.site-footer-premium.shillong-footer::before {
-  display: block !important;
-  content: "";
+.site-footer-premium.shillong-footer .shillong-footer-photo {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -16,7 +14,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .shillong-footer::before {
+  .shillong-footer .shillong-footer-photo {
     animation: shillong-footer-pan 22s ease-in-out infinite alternate;
   }
 }

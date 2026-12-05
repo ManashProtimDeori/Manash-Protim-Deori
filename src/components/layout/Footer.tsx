@@ -28,7 +28,8 @@ export const Footer: React.FC = () => {
   }, []);
 
   return (
-    <footer className={pathname === '/' ? 'site-footer-premium shillong-footer' : 'site-footer-premium'}>
+    <footer id="site-footer" className={pathname === '/' ? 'site-footer-premium shillong-footer' : 'site-footer-premium'}>
+      {pathname === '/' && <div className="shillong-footer-photo" aria-hidden="true" />}
       <div className="apple-footer-shell">
         <div className="apple-footer-brand">
           <Monogram size="lg" className="footer-mpd" interactive={false} />
