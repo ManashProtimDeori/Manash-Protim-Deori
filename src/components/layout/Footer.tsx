@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import './ShillongFooter.css';
+import { Link, useLocation } from 'react-router-dom';
 import { Monogram } from '../common/Monogram';
 import { useData } from '../../context/DataContext';
 
 export const Footer: React.FC = () => {
+  const { pathname } = useLocation();
   const { siteConfig } = useData();
   const [indiaTime, setIndiaTime] = useState('');
 
@@ -26,7 +28,7 @@ export const Footer: React.FC = () => {
   }, []);
 
   return (
-    <footer className="site-footer-premium">
+    <footer className={pathname === '/' ? 'site-footer-premium shillong-footer' : 'site-footer-premium'}>
       <div className="apple-footer-shell">
         <div className="apple-footer-brand">
           <Monogram size="lg" className="footer-mpd" interactive={false} />

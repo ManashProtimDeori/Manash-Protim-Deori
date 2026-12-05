@@ -1,0 +1,37 @@
+.site-footer-premium.shillong-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #101317;
+  color: white;
+}
+
+.shillong-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(5, 10, 17, .83), rgba(5, 10, 17, .65) 65%, rgba(5, 10, 17, .76)), url("/media/shillong-centre-point.webp") center 61% / cover no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shillong-footer::before {
+    animation: shillong-footer-pan 22s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes shillong-footer-pan {
+  from { transform: scale(1.04) translateY(1%); }
+  to { transform: scale(1.09) translateY(-2%); }
+}
+
+.site-footer-premium.shillong-footer .apple-footer-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer-premium.shillong-footer .apple-footer-shell :is(strong, span, a) {
+  color: #fff;
+  opacity: 1;
+  text-shadow: 0 1px 3px #111;
+}
