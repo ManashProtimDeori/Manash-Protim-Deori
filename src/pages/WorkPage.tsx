@@ -1,3 +1,4 @@
+import { SelectedAnalyticsWork } from '../components/home/SelectedAnalyticsWork';
 import { normalizeHeadline } from '../utils/headline';
 import React, { useState, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -80,6 +81,8 @@ export const WorkPage: React.FC = () => {
           </button>
         )}
       </div>
+
+      {(!searchQuery.trim() && (currentCategory === 'All' || currentCategory === 'Analytics')) && <SelectedAnalyticsWork />}
 
       {/* Filter Bar & Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-10 border-b border-neutral-800">

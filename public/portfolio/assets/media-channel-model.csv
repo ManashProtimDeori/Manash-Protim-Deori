@@ -1,0 +1,6 @@
+channel,baseline_spend_percent,baseline_cpm_usd,illustrative_new_spend_percent,intermediate_cpm_usd,final_cpm_usd
+Display,45,0.69,10,0.61,0.55
+Online video,15,0.25,40,0.19,0.135
+Paid social,20,0.3,25,0.22,0.18
+Retargeting,10,0.45,15,0.34,0.28
+Native,10,0.55,10,0.47,0.4

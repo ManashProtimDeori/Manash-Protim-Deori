@@ -1,0 +1,4 @@
+scenario,annual_net_rent_per_100,five_year_appreciation_percent,exit_cost_percent,year_0_cash_flow,year_1_cash_flow,year_2_cash_flow,year_3_cash_flow,year_4_cash_flow,year_5_cash_flow,irr_percent,rental_only_payback_years
+Conservative,3.6,15,2,-100,3.6,3.6,3.6,3.6,116.3,5.85927,27.77778
+Base,4.8,30,2,-100,4.8,4.8,4.8,4.8,132.2,9.34681,20.83333
+Upside,5.5,45,2,-100,5.5,5.5,5.5,5.5,147.6,12.11219,18.18182

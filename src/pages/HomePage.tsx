@@ -1,3 +1,4 @@
+import { SelectedAnalyticsWork } from '../components/home/SelectedAnalyticsWork';
 import React from 'react';
 import { Hero } from '../components/home/Hero';
 import { HomeMotionWall } from '../components/home/HomeMotionWall';
@@ -15,6 +16,7 @@ export const HomePage: React.FC = () => {
     <div className="home-apple-shell">
       <HomeMotionWall />
       <Hero />
+      <SelectedAnalyticsWork />
       <MarketingDirectorOS />
       <FeaturedWork />
       <InteractiveToolsPreview />
