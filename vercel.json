@@ -3,6 +3,94 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/exhibition/door.html"
+    },
+    {
+      "source": "/exhibition/assets/:path*",
+      "destination": "https://100yearsmonet.com/assets/:path*"
+    },
+    {
+      "source": "/exhibition/textures/:path*",
+      "destination": "https://100yearsmonet.com/textures/:path*"
+    },
+    {
+      "source": "/exhibition/architecture-only/:path*",
+      "destination": "https://100yearsmonet.com/architecture-only/:path*"
+    },
+    {
+      "source": "/exhibition/handoff/:path*",
+      "destination": "https://100yearsmonet.com/handoff/:path*"
+    },
+    {
+      "source": "/exhibition/audio/:path*",
+      "destination": "https://100yearsmonet.com/audio/:path*"
+    },
+    {
+      "source": "/exhibition/prologue/:path*",
+      "destination": "https://100yearsmonet.com/prologue/:path*"
+    },
+    {
+      "source": "/exhibition/video/:path*",
+      "destination": "https://100yearsmonet.com/video/:path*"
+    },
+    {
+      "source": "/exhibition/ui/fonts/:file",
+      "destination": "https://100yearsmonet.com/ui/fonts/:file"
+    },
+    {
+      "source": "/exhibition/ui/arch-color.webp",
+      "destination": "https://100yearsmonet.com/ui/arch-color.webp"
+    },
+    {
+      "source": "/exhibition/ui/arch-depth.webp",
+      "destination": "https://100yearsmonet.com/ui/arch-depth.webp"
+    },
+    {
+      "source": "/exhibition/ui/arch-normal.webp",
+      "destination": "https://100yearsmonet.com/ui/arch-normal.webp"
+    },
+    {
+      "source": "/exhibition/ui/sky.webp",
+      "destination": "https://100yearsmonet.com/ui/sky.webp"
+    },
+    {
+      "source": "/exhibition/ui/sky-cata.webp",
+      "destination": "https://100yearsmonet.com/ui/sky-cata.webp"
+    },
+    {
+      "source": "/exhibition/ui/garden-mid.webp",
+      "destination": "https://100yearsmonet.com/ui/garden-mid.webp"
+    },
+    {
+      "source": "/exhibition/ui/garden-mid-sm.webp",
+      "destination": "https://100yearsmonet.com/ui/garden-mid-sm.webp"
+    },
+    {
+      "source": "/exhibition/ui/garden-front.webp",
+      "destination": "https://100yearsmonet.com/ui/garden-front.webp"
+    },
+    {
+      "source": "/exhibition/ui/garden-front-cata.webp",
+      "destination": "https://100yearsmonet.com/ui/garden-front-cata.webp"
+    },
+    {
+      "source": "/exhibition/ui/garden-bridge.webp",
+      "destination": "https://100yearsmonet.com/ui/garden-bridge.webp"
+    },
+    {
+      "source": "/exhibition/ui/garden-full.webp",
+      "destination": "https://100yearsmonet.com/ui/garden-full.webp"
+    },
+    {
+      "source": "/exhibition/ui/garden-full-sm.webp",
+      "destination": "https://100yearsmonet.com/ui/garden-full-sm.webp"
+    },
+    {
+      "source": "/exhibition/ui/pre.jpg",
+      "destination": "https://100yearsmonet.com/ui/pre.jpg"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
