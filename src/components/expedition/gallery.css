@@ -1,0 +1,25 @@
+.mp-gallery {position:relative;isolation:isolate;height:100svh;overflow:hidden;background:#101811;color:#faf3de;font-family:Georgia,serif}
+.mp-gallery button,.mp-gallery a {color:inherit;background:none;border:none;cursor:pointer;text-decoration:none}
+.mp-gallery button:focus-visible,.mp-gallery a:focus-visible {outline:2px solid #fff;outline-offset:4px}
+.mp-gallery .mp-rail,.mp-catalog header {display:flex;justify-content:space-between;align-items:center}
+.mp-rail,.mp-sound,.mp-controls {position:absolute;z-index:12}
+.mp-rail {inset:0 0 auto;padding:clamp(18px,3vw,48px);background:linear-gradient(#0009,transparent);letter-spacing:.04em}
+.mp-rail a {font:italic 1.2rem Georgia,serif}
+.mp-gallery small,.mp-gallery button:not(.mp-enter),.mp-controls,.mp-title p,.mp-frame span {font:500 .69rem/1.5 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.mp-door,.mp-scene {background:linear-gradient(0deg,#06120feb,transparent 54%,#04110f70),url('/media/tour/crossing.webp') center/cover;height:100%;width:100%}
+.mp-door {display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:5vh}
+.mp-title {text-shadow:0 2px 30px #05110c,0 0 8px #11291c}
+.mp-gallery .mp-title h1,.mp-gallery .mp-frame h2 {font:400 clamp(54px,9vw,150px)/.87 Georgia,serif!important;letter-spacing:-.065em!important;color:inherit!important;margin:.16em 0!important}
+.mp-title p {max-width:54ch;margin:1.5rem auto;padding-inline:20px}
+.mp-gallery .mp-enter {border:1px solid #fcf3d9ad;border-radius:100%;width:clamp(110px,10vw,154px);aspect-ratio:1;display:grid;align-content:center;gap:6px;background:#0b211a69;backdrop-filter:blur(4px);font:italic 2.25rem Georgia,serif}
+.mp-enter:hover {box-shadow:0 0 0 6px #faf3de26}
+.mp-sound {bottom:4vh;right:4vw}.mp-controls {bottom:3vh;left:4vw;display:flex;align-items:center;gap:16px}
+.mp-controls button {padding:10px}.mp-controls button:disabled {opacity:.3}
+.mp-track {height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.mp-scene {position:sticky;top:0;height:100svh;overflow:hidden;background-image:linear-gradient(#0d151960,#0314119e),url('/media/tour/stream.webp')}
+.mp-frame {position:absolute;left:50%;top:49%;width:min(67vw,900px);aspect-ratio:1.63;border:5px ridge #ad9266;box-shadow:0 12px 45px #0009;background:#151813;will-change:transform}
+.mp-frame img {width:100%;height:100%;object-fit:cover}.mp-frame a {position:absolute;inset:0;background:linear-gradient(transparent,#00130add);display:flex;align-items:center;justify-content:flex-end;flex-direction:column;padding:5%}
+.mp-gallery .mp-frame h2 {font-size:clamp(32px,5.4vw,95px)!important;text-align:center}
+.mp-catalog {margin:auto;width:min(720px,94vw);max-height:94svh;overflow:auto;background:#141c16;color:#faf3de;padding:clamp(20px,4vw,60px);border:1px solid #807e63}
+.mp-catalog::backdrop {background:#0d1512d9}.mp-catalog header {margin-bottom:2vh;font-size:2rem}.mp-catalog nav a {display:flex;align-items:baseline;gap:18px;padding:.25em 0;border-top:1px solid #ddd4;font:400 clamp(25px,4vw,55px)/1.3 Georgia,serif}.mp-catalog nav span {margin-left:auto;font-size:.5em}
+@media(max-width:650px){.mp-frame{width:82vw;aspect-ratio:.9}.mp-title h1{font-size:18vw!important}.mp-door{padding-inline:18px}}

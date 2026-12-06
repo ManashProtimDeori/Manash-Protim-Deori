@@ -1,4 +1,5 @@
-import { Expedition, ExpeditionEntrance } from './components/expedition/Expedition';
+import { Gallery } from './components/expedition/Gallery';
+import { Expedition } from './components/expedition/Expedition';
 import { TourDestinations, TourPath } from './components/tour/TourPath';
 import { LifecyclePage } from './features/lifecycle/Lifecycle';
 import React, { useState, useEffect, lazy, Suspense } from 'react';
@@ -95,14 +96,14 @@ export const AppContent: React.FC = () => {
       <a href="#main-content" className="skip-link">Skip to content</a><ScrollToTop />
       
       {/* Top Bar Header */}
-      <Header onOpenCommand={() => setCommandPaletteOpen(true)} />
+      {pathname !== '/' && <Header onOpenCommand={() => setCommandPaletteOpen(true)} />}
 
       {/* Main Page Canvas */}
       <main id="main-content" className={isExpedition ? 'flex-1 expedition-main' : showTour ? 'flex-1 tour-main' : 'flex-1'}><Suspense fallback={<p className="p-8">Loading workspace…</p>}>
         <Routes>
           <Route path="/" element={hash && hash !== '#main-content'
             ? <Navigate to={'/portfolio' + hash} replace />
-            : <ExpeditionEntrance />} />
+            : <Gallery />} />
           <Route path="/trek" element={<Expedition />} />
           <Route path="/portfolio" element={<HomePage />} />
           <Route path="/work" element={<WorkPage />} />
@@ -161,7 +162,7 @@ export const AppContent: React.FC = () => {
       <NotificationToast />
 
       {/* Intentional Footer */}
-      {pathname !== '/trek' && <Footer />}
+      {!isExpedition && <Footer />}
     </div>
   );
 };
