@@ -1,28 +1,29 @@
+import { TourObject } from '../tour/TourObject';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BarChart3, GitBranch, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 const modules = [
   {
     title: 'Proof',
     description: 'Claims tied to evidence, assumptions and limitations.',
-    icon: ShieldCheck,
+    object: 'microscope' as const,
   },
   {
     title: 'Decisions',
     description: 'Signals translated into choices, trade-offs and action.',
-    icon: GitBranch,
+    object: 'chess' as const,
   },
   {
     title: 'Measurement',
     description: 'Marketing variables connected to commercial economics.',
-    icon: BarChart3,
+    object: 'gauge' as const,
   },
 ];
 
 export const MarketingDirectorOS: React.FC = () => {
   return (
-    <section className="apple-section apple-os-section">
+    <section id="decision-system" className="apple-section apple-os-section tour-stop">
       <div className="wide">
         <div className="apple-section-heading">
           <div>
@@ -34,16 +35,15 @@ export const MarketingDirectorOS: React.FC = () => {
         </div>
 
         <div className="apple-os-grid">
-          {modules.map((module, index) => {
-            const Icon = module.icon;
-            return (
-              <Link to="/director-os" className={'apple-os-card apple-tone-' + (index + 2)} key={module.title}>
-                <div><span>0{index + 1}</span><Icon /></div>
-                <strong>{module.title}</strong>
+          {modules.map(module => (
+            <Link to="/director-os" className="apple-os-card tour-exhibit" key={module.title}>
+              <TourObject object={module.object} />
+              <div className="tour-plaque">
+                <h3>{module.title}</h3>
                 <p>{module.description}</p>
-              </Link>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

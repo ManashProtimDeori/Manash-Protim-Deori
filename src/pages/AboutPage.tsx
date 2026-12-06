@@ -1,3 +1,4 @@
+import { TourObject } from '../components/tour/TourObject';
 import React from 'react';
 import { normalizeHeadline } from '../utils/headline';
 import { Link } from 'react-router-dom';
@@ -58,7 +59,8 @@ export const AboutPage: React.FC = () => {
 
         <div className="principle-list">
           {aboutData.intellectualPrinciples?.map((principle, idx) => (
-            <article key={idx}>
+            <article className="tour-about-exhibit" key={idx}>
+              <TourObject subject={principle.title} fallback="compass" />
               <span className="eyebrow">0{idx + 1}</span>
               <h3>{normalizeHeadline(principle.title)}</h3>
               <p>{principle.desc}</p>
@@ -98,7 +100,8 @@ export const AboutPage: React.FC = () => {
 
         <div className="competency-list">
           {aboutData.competencies?.map((comp, idx) => (
-            <article key={comp.domain}>
+            <article className="tour-about-exhibit" key={comp.domain}>
+              <TourObject subject={comp.domain} fallback="gears" />
               <span className="eyebrow">0{idx + 1}</span>
               <h3>{normalizeHeadline(comp.domain)}</h3>
               <div>

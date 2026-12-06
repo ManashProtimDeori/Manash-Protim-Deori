@@ -1,3 +1,4 @@
+import { TourDestinations, TourPath } from './components/tour/TourPath';
 import { LifecyclePage } from './features/lifecycle/Lifecycle';
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
@@ -60,6 +61,9 @@ const ScrollToTop: React.FC = () => {
 
 export const AppContent: React.FC = () => {
   const { isOwner } = useAuth();
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+  const showTour = isHome || /^\/(work|lab|tools|writing|research|about|archive|director-os|experience|uses|now|contact)(\/|$)/.test(pathname);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const { isEditMode, toggleEditMode } = useData();
 
@@ -89,7 +93,7 @@ export const AppContent: React.FC = () => {
       <Header onOpenCommand={() => setCommandPaletteOpen(true)} />
 
       {/* Main Page Canvas */}
-      <main id="main-content" className="flex-1"><Suspense fallback={<p className="p-8">Loading workspace…</p>}>
+      <main id="main-content" className={showTour ? "flex-1 tour-main" : "flex-1"}><Suspense fallback={<p className="p-8">Loading workspace…</p>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/work" element={<WorkPage />} />
@@ -128,7 +132,9 @@ export const AppContent: React.FC = () => {
           <Route path="/admin" element={<ProtectedRoute><StudioPage /></ProtectedRoute>} />
           <Route path="*" element={<NotFoundPage onOpenCommand={() => setCommandPaletteOpen(true)} />} />
         </Routes></Suspense>
+        {showTour && !isHome && <TourDestinations />}
       </main>
+      {showTour && <TourPath home={isHome} />}
 
       {/* Global Command Palette */}
       <CommandPalette 

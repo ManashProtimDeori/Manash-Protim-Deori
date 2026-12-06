@@ -1,3 +1,4 @@
+import { TourObject } from '../tour/TourObject';
 import React from 'react';
 import { ArrowUpRight, Download } from 'lucide-react';
 import './SelectedAnalyticsWork.css';
@@ -71,12 +72,12 @@ export const SelectedAnalyticsWork: React.FC = () => (
           const primary = item.slides.find(slide => slide.number === item.primary)!;
           const primaryPath = assetRoot + item.id + '/slide-' + primary.number + '.png';
           return (
-            <article key={item.id} className="selected-analytics-card">
+            <article key={item.id} className="selected-analytics-card tour-exhibit">
               <a className="selected-analytics-cover" href={primaryPath} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size slide: ' + item.title}>
-                <img src={primaryPath} alt={primary.alt} width={1600} height={900} decoding="async" />
+                <TourObject slug={item.id} />
                 <span className="selected-analytics-expand" aria-hidden="true"><ArrowUpRight size={15} /></span>
               </a>
-              <div className="selected-analytics-body">
+              <div className="selected-analytics-body tour-plaque">
                 <span className="selected-analytics-category">{item.category}</span>
                 <h3>{item.title}</h3>
                 <div className="selected-analytics-metric"><strong>{item.metric}</strong><span>{item.metricLabel}</span></div>

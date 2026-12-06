@@ -1,3 +1,4 @@
+import { TourObject } from '../components/tour/TourObject';
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useData } from '../context/DataContext';
@@ -161,6 +162,7 @@ export const ArchivePage: React.FC = () => {
                 <td className="py-3 text-neutral-500">{item.year}</td>
                 <td className="py-3 font-sans font-medium text-neutral-200 group-hover:text-amber-400 transition-colors">
                   <Link to={item.url} className="flex items-center gap-1.5">
+                    <TourObject slug={item.url.split("/").pop()?.split("#").pop()} subject={item.title} />
                     <span>{item.title}</span>
                     <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-amber-400 shrink-0" />
                   </Link>

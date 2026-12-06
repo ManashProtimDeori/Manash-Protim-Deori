@@ -8,7 +8,7 @@ import './home-dimensional-cards.css';
 import './home-motion-wall.css';
 import './home-card-palette.css';
 import './marketing-intelligence-background.css';
-import './components/home/hero-terrain.css';
+import './components/tour/tour.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

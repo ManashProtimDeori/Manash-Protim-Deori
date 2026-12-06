@@ -1,3 +1,4 @@
+import { TourObject } from '../tour/TourObject';
 import React from 'react';
 import { normalizeHeadline } from '../../utils/headline';
 import { Link } from 'react-router-dom';
@@ -12,7 +13,7 @@ export const SelectedWriting: React.FC = () => {
     .slice(0, 3);
 
   return (
-    <section className="apple-section apple-writing-section">
+    <section id="writing" className="apple-section apple-writing-section tour-stop">
       <div className="wide">
         <div className="apple-section-heading">
           <div>
@@ -22,25 +23,27 @@ export const SelectedWriting: React.FC = () => {
           </div>
           <div className="apple-heading-actions">
             <EditButton type="article" isNew label="New essay" />
-            <Link to="/writing" className="apple-text-link">All writing ↗</Link>
+            <Link to="/writing" className="apple-text-link">All writing <ArrowUpRight aria-hidden="true" /></Link>
           </div>
         </div>
 
         <div className="apple-writing-grid">
-          {selected.map((article, index) => (
-            <article className="apple-writing-card" key={article.id}>
-              <div className="apple-writing-meta">
-                <span>0{index + 1}</span>
-                <span>{article.publishedAt}</span>
-                <span>{article.readTime}</span>
+          {selected.map(article => (
+            <article className="apple-writing-card tour-exhibit" key={article.id}>
+              <TourObject slug={article.slug} subject={article.title} fallback="notebook" />
+              <div className="tour-plaque">
+                <div className="apple-writing-meta">
+                  <span>{article.publishedAt}</span>
+                  <span>{article.readTime}</span>
+                </div>
+                <h3>
+                  <Link to={'/writing/' + article.slug}>{normalizeHeadline(article.title)}</Link>
+                </h3>
+                <p>{article.excerpt}</p>
+                <Link to={'/writing/' + article.slug} className="apple-writing-link">
+                  Read <ArrowUpRight />
+                </Link>
               </div>
-              <h3>
-                <Link to={'/writing/' + article.slug}>{normalizeHeadline(article.title)}</Link>
-              </h3>
-              <p>{article.excerpt}</p>
-              <Link to={'/writing/' + article.slug} className="apple-writing-link">
-                Read <ArrowUpRight />
-              </Link>
             </article>
           ))}
         </div>

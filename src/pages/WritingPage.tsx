@@ -1,3 +1,4 @@
+import { TourObject } from '../components/tour/TourObject';
 import React from 'react';
 import { normalizeHeadline } from '../utils/headline';
 import { Link } from 'react-router-dom';
@@ -43,62 +44,65 @@ export const WritingPage: React.FC = () => {
           return (
           <article
             key={article.id}
-            className="writing-intelligence-card group"
+            className="tour-exhibit tour-list-exhibit group"
           >
-            <div className="space-y-3">
-              {/* Unboxed Metadata + Edit Button */}
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-mono text-neutral-500">
-                  <span className="text-amber-400/90 font-medium">0{idx + 1}</span>
-                  <span aria-hidden="true" className="text-neutral-600">·</span>
-                  <span>{article.updatedAt ? 'Updated ' + article.updatedAt : article.publishedAt}</span>
-                  <span aria-hidden="true" className="text-neutral-600">·</span>
-                  <span>{article.readTime}</span>
-                  <span aria-hidden="true" className="text-neutral-600">·</span>
-                  <span>{article.categories.join(' / ')}</span>
+            <TourObject slug={article.slug} subject={article.title} fallback="notebook" />
+            <div className="tour-plaque space-y-6">
+              <div className="space-y-3">
+                {/* Unboxed Metadata + Edit Button */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-mono text-neutral-500">
+                    <span className="text-amber-400/90 font-medium">0{idx + 1}</span>
+                    <span aria-hidden="true" className="text-neutral-600">·</span>
+                    <span>{article.updatedAt ? 'Updated ' + article.updatedAt : article.publishedAt}</span>
+                    <span aria-hidden="true" className="text-neutral-600">·</span>
+                    <span>{article.readTime}</span>
+                    <span aria-hidden="true" className="text-neutral-600">·</span>
+                    <span>{article.categories.join(' / ')}</span>
+                  </div>
+
+                  <EditButton type="article" item={article} label="Edit" />
                 </div>
 
-                <EditButton type="article" item={article} label="Edit" />
+                <h2 className="text-2xl font-bold text-neutral-100 dark:text-neutral-100 light:text-neutral-900 group-hover:text-amber-400 transition-colors leading-snug">
+                  <Link to={`/writing/${article.slug}`}>
+                    {normalizeHeadline(article.title)}
+                  </Link>
+                </h2>
+
+                <p className="text-base text-neutral-300 dark:text-neutral-300 light:text-neutral-700 font-serif italic">
+                  "{article.subtitle}"
+                </p>
+
+                <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed font-sans max-w-3xl pt-1">
+                  {article.excerpt}
+                </p>
+
+                {article.content.heroStats && (
+                  <div className="writing-preview-stats">
+                    {article.content.heroStats.slice(0, 3).map(stat => (
+                      <div key={stat.label}>
+                        <strong>{stat.value}</strong>
+                        <span>{stat.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <h2 className="text-2xl font-bold text-neutral-100 dark:text-neutral-100 light:text-neutral-900 group-hover:text-amber-400 transition-colors leading-snug">
-                <Link to={`/writing/${article.slug}`}>
-                  {normalizeHeadline(article.title)}
+              <div className="writing-card-footer">
+                <span className="text-xs font-mono text-neutral-500">
+                  {chartCount} data figure{chartCount === 1 ? '' : 's'} · {article.content.footnotes?.length || 0} cited source{(article.content.footnotes?.length || 0) === 1 ? '' : 's'}
+                </span>
+
+                <Link
+                  to={`/writing/${article.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-200 group-hover:text-amber-400 transition-colors font-medium py-1"
+                >
+                  <span>Read Full Essay</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-amber-400" />
                 </Link>
-              </h2>
-
-              <p className="text-base text-neutral-300 dark:text-neutral-300 light:text-neutral-700 font-serif italic">
-                "{article.subtitle}"
-              </p>
-
-              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed font-sans max-w-3xl pt-1">
-                {article.excerpt}
-              </p>
-
-              {article.content.heroStats && (
-                <div className="writing-preview-stats">
-                  {article.content.heroStats.slice(0, 3).map(stat => (
-                    <div key={stat.label}>
-                      <strong>{stat.value}</strong>
-                      <span>{stat.label}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="writing-card-footer">
-              <span className="text-xs font-mono text-neutral-500">
-                {chartCount} data figure{chartCount === 1 ? '' : 's'} · {article.content.footnotes?.length || 0} cited source{(article.content.footnotes?.length || 0) === 1 ? '' : 's'}
-              </span>
-
-              <Link
-                to={`/writing/${article.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-200 group-hover:text-amber-400 transition-colors font-medium py-1"
-              >
-                <span>Read Full Essay</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-amber-400" />
-              </Link>
+              </div>
             </div>
           </article>
           );

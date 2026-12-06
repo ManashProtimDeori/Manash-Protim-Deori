@@ -1,3 +1,4 @@
+import { TourObject } from '../components/tour/TourObject';
 import { normalizeHeadline } from '../utils/headline';
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -76,51 +77,54 @@ export const LabPage: React.FC = () => {
           <article
             key={exp.id}
             id={exp.slug}
-            className="lab-experiment-anchor p-6 rounded border border-neutral-800/80 bg-neutral-950/40 dark:border-neutral-800/80 dark:bg-neutral-950/40 light:border-neutral-200 light:bg-white flex flex-col justify-between space-y-4 relative group"
+            className="tour-exhibit tour-list-exhibit group lab-experiment-anchor"
           >
-            <div className="space-y-3">
-              {/* Status & Edit */}
-              <div className="flex items-center justify-between text-xs font-mono text-neutral-500">
-                <span className="text-amber-400/90 font-medium">{exp.date}</span>
-                <div className="flex items-center gap-2">
-                  <span className={`font-medium ${
-                    exp.status === 'Live' ? 'text-emerald-400' : exp.status === 'Prototype' ? 'text-amber-400' : 'text-sky-400'
-                  }`}>
-                    {exp.status}
+            <TourObject slug={exp.slug} subject={exp.title} fallback="experiment" />
+            <div className="tour-plaque space-y-6">
+              <div className="space-y-3">
+                {/* Status & Edit */}
+                <div className="flex items-center justify-between text-xs font-mono text-neutral-500">
+                  <span className="text-amber-400/90 font-medium">{exp.date}</span>
+                  <div className="flex items-center gap-2">
+                    <span className={`font-medium ${
+                      exp.status === 'Live' ? 'text-emerald-400' : exp.status === 'Prototype' ? 'text-amber-400' : 'text-sky-400'
+                    }`}>
+                      {exp.status}
+                    </span>
+                    <EditButton type="experiment" item={exp} label="Edit" />
+                  </div>
+                </div>
+
+                <h2 className="text-lg font-bold text-neutral-100 dark:text-neutral-100 light:text-neutral-900 group-hover:text-amber-400 transition-colors">
+                  {normalizeHeadline(exp.title)}
+                </h2>
+
+                {/* Hypothesis Block */}
+                <div className="border-l border-amber-400/60 pl-3 py-1 my-2">
+                  <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-0.5 font-semibold">
+                    Hypothesis:
                   </span>
-                  <EditButton type="experiment" item={exp} label="Edit" />
+                  <p className="text-xs text-neutral-300 italic font-serif leading-relaxed">
+                    "{exp.hypothesis}"
+                  </p>
+                </div>
+
+                <p className="text-xs text-neutral-400 leading-relaxed font-sans pt-1">
+                  {exp.description}
+                </p>
+
+                <div className="text-xs space-y-1 pt-1">
+                  <span className="text-[11px] font-mono text-neutral-500 block">Observation:</span>
+                  <p className="text-xs text-neutral-300 leading-relaxed">
+                    {exp.observations}
+                  </p>
                 </div>
               </div>
 
-              <h2 className="text-lg font-bold text-neutral-100 dark:text-neutral-100 light:text-neutral-900 group-hover:text-amber-400 transition-colors">
-                {normalizeHeadline(exp.title)}
-              </h2>
-
-              {/* Hypothesis Block */}
-              <div className="border-l border-amber-400/60 pl-3 py-1 my-2">
-                <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-0.5 font-semibold">
-                  Hypothesis:
-                </span>
-                <p className="text-xs text-neutral-300 italic font-serif leading-relaxed">
-                  "{exp.hypothesis}"
-                </p>
+              <div className="pt-4 border-t border-neutral-800/40 flex items-center justify-between text-[11px] font-mono text-neutral-500">
+                <span>Stack: {exp.technologies.slice(0, 2).join(' · ')}</span>
+                <span className="text-emerald-400 font-semibold">{exp.result}</span>
               </div>
-
-              <p className="text-xs text-neutral-400 leading-relaxed font-sans pt-1">
-                {exp.description}
-              </p>
-
-              <div className="text-xs space-y-1 pt-1">
-                <span className="text-[11px] font-mono text-neutral-500 block">Observation:</span>
-                <p className="text-xs text-neutral-300 leading-relaxed">
-                  {exp.observations}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-neutral-800/40 flex items-center justify-between text-[11px] font-mono text-neutral-500">
-              <span>Stack: {exp.technologies.slice(0, 2).join(' · ')}</span>
-              <span className="text-emerald-400 font-semibold">{exp.result}</span>
             </div>
           </article>
         ))}

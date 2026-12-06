@@ -1,3 +1,4 @@
+import { TourObject } from '../components/tour/TourObject';
 import React from 'react';
 import { normalizeHeadline } from '../utils/headline';
 import { useData } from '../context/DataContext';
@@ -68,26 +69,29 @@ export const UsesPage: React.FC = () => {
               {category.items?.map((item, itemIdx) => (
                 <div
                   key={itemIdx}
-                  className="p-5 rounded border border-neutral-800/80 bg-neutral-950/40 space-y-2 relative group"
+                  className="tour-exhibit tour-list-exhibit"
                 >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-bold text-sm text-neutral-100 dark:text-neutral-100 light:text-neutral-900">
-                      {item.name}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-mono text-amber-400/90 whitespace-nowrap">
-                        {item.role}
+                  <TourObject subject={item.name + " " + item.role} fallback="server" />
+                  <div className="tour-plaque space-y-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-bold text-sm text-neutral-100 dark:text-neutral-100 light:text-neutral-900">
+                        {item.name}
                       </span>
-                      <EditButton 
-                        type="uses" 
-                        item={{ ...item, isCategory: false, catIndex: catIdx, itemIndex: itemIdx }} 
-                        label="Edit" 
-                      />
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] font-mono text-amber-400/90 whitespace-nowrap">
+                          {item.role}
+                        </span>
+                        <EditButton
+                          type="uses"
+                          item={{ ...item, isCategory: false, catIndex: catIdx, itemIndex: itemIdx }}
+                          label="Edit"
+                        />
+                      </div>
                     </div>
+                    <p className="text-xs text-neutral-400 leading-relaxed font-sans">
+                      {item.description}
+                    </p>
                   </div>
-                  <p className="text-xs text-neutral-400 leading-relaxed font-sans">
-                    {item.description}
-                  </p>
                 </div>
               ))}
             </div>
