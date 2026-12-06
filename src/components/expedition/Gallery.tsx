@@ -19,7 +19,26 @@ export function Gallery() {
   const [sound, setSound] = useState(true);
   const [room, selectRoom] = useState(0);
   const [indexOpen, openIndex] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const position = useRef(0);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [fallback, setFallback] = useState(false);
+  const [detail, showDetail] = useState<number | null>(null);
+  const hold = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const detailDialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (detail !== null) detailDialog.current?.showModal();
+    else detailDialog.current?.close();
+  }, [detail]);
+  useEffect(() => () => clearTimeout(hold.current), []);
+  useEffect(() => {
+    if (!entered || !canvas.current) return;
+    let active = true;
+    let cleanup: (() => void) | undefined;
+    import('./waterWalk').then(({createWaterWalk}) => {
+      if (active && canvas.current) cleanup = createWaterWalk(canvas.current, rooms.map(r => '/media/tour/' + r[1] + '.webp'), () => position.current, showDetail);
+    }).catch(() => { if (active) setFallback(true); });
+    return () => { active = false; cleanup?.(); };
+  }, [entered]);
   const track = useRef<HTMLDivElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const catalog = useRef<HTMLDialogElement>(null);
@@ -27,9 +46,10 @@ export function Gallery() {
     if (!entered || !track.current) return;
     const el = track.current;
     function update() {
-      const position = el.scrollTop / Math.max(1, el.clientHeight);
-      setProgress(position);
-      selectRoom(Math.min(rooms.length - 1, Math.round(position)));
+      const step = el.scrollTop / Math.max(1, el.clientHeight);
+      position.current = Math.min(8, step);
+      
+      selectRoom(Math.min(8, Math.round(step)));
     }
     el.addEventListener('scroll', update, { passive: true });
     el.focus();
@@ -49,27 +69,31 @@ export function Gallery() {
     const el = track.current;
     el?.scrollTo({ top: i * el.clientHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
-  return <section className="mp-gallery" aria-label="Portfolio gallery">
+  function begin() {
+    clearTimeout(hold.current);
+    if (sound) play();
+    enter(true);
+  }
+  const title = rooms[room]?.[0] ?? (room === 7 ? 'The exhibition room' : 'Catalogue');
+  return <section className={'mp-gallery ' + (entered ? 'walking' : 'at-door')} aria-label="Portfolio exhibition">
     <audio ref={audio} loop preload="none" src="/media/tour/river-ambience.m4a" />
     <header className="mp-rail"><Link to="/portfolio">{siteConfig.name}</Link><button onClick={() => openIndex(true)}>Catalogue ☰</button></header>
-    {!entered ? <div className="mp-door">
-      <div className="mp-title"><small>Khasi Hills · Meghalaya</small><h1>Manash<br/><i>Protim Deori</i></h1><p>{siteConfig.tagline}</p></div>
-      <button className="mp-enter" onClick={() => { if (sound) play(); enter(true); }}>Enter<small>{sound ? 'with sound' : 'in silence'}</small></button>
+    {!entered ? <div className="mp-door" onPointerDown={e => { if (!(e.target as HTMLElement).closest('button,a')) hold.current=setTimeout(begin,800); }} onPointerUp={() => clearTimeout(hold.current)} onPointerCancel={() => clearTimeout(hold.current)} onPointerLeave={() => clearTimeout(hold.current)}>
+      <div className="garden-mid"/><div className="mp-title"><small>Manash Protim Deori</small><h1>Selected<br/><i>Works</i></h1><p>{siteConfig.tagline}</p></div><div className="garden-bridge"/><div className="garden-front"/>
+      <button className="mp-enter" onClick={begin}>Enter<small>{sound ? 'with sound' : 'in silence'}</small></button><small className="hold-hint">or click &amp; hold anywhere</small>
     </div> : <>
-      <div className="mp-track" ref={track} tabIndex={0} aria-label="Scroll through seven portfolio rooms">
-        <div style={{ height: rooms.length * 100 + '%' }}><div className="mp-scene">
-          {rooms.map(([name, photo, path], i) => {
-            const depth = i - progress;
-            if (depth < -1 || depth > 2) return null;
-            return <div key={path} aria-hidden={i !== room} className="mp-frame" style={{ transform: 'translate(-50%, -50%) perspective(900px) translateZ(' + (-depth * 700) + 'px)', opacity: Math.min(1, Math.max(0, depth < 0 ? 1 + depth : 1 - depth / 2)), zIndex: rooms.length - i, pointerEvents: i === room ? 'auto' : 'none' }}>
-              <img src={'/media/tour/' + photo + '.webp'} alt="" /><Link to={path} tabIndex={i === room ? 0 : -1}><small>{String(i + 1).padStart(2, '0')} / 07</small><h2>{name}</h2><span>Explore ↗</span></Link>
-            </div>;
-          })}
+      <div className="mp-track" ref={track} tabIndex={0} aria-label="Scroll to walk across the water">
+        <div style={{ height: '900%' }}><div className="mp-scene">
+          <canvas ref={canvas} aria-label="Framed portfolio exhibits on water" />
+          {fallback && <img className="walk-fallback" src={'/media/tour/'+rooms[Math.min(room,6)][1]+'.webp'} alt=""/>}
+          {room < 7 ? <button className="walk-caption" onClick={()=>showDetail(room)}><small>Room {['I','II','III','IV','V','VI','VII'][room]}</small><strong>{title}</strong><span>View exhibit ↗</span></button>
+           : <div className="walk-end"><small>Manash Protim Deori</small><h2>{title}</h2><button onClick={()=>openIndex(true)}>Explore the catalogue ↗</button></div>}
         </div></div>
       </div>
-      <nav className="mp-controls" aria-label="Gallery navigation"><button disabled={!room} onClick={() => visit(room - 1)} aria-label="Previous room">←</button><span>{room + 1} / 7</span><button disabled={room === rooms.length - 1} onClick={() => visit(room + 1)} aria-label="Next room">→</button></nav>
+      <nav className="mp-controls" aria-label="Gallery navigation"><button disabled={!room} onClick={() => visit(room - 1)} aria-label="Previous room">←</button><span>{title}</span><progress value={room} max={8}/><button disabled={room === 8} onClick={() => visit(room + 1)} aria-label="Next room">→</button></nav>
     </>}
     <button className="mp-sound" aria-pressed={sound} onClick={() => { if (sound) audio.current?.pause(); else if (entered) play(); setSound(!sound); }}>≋　Sound {sound ? 'on' : 'off'}</button>
+    <dialog ref={detailDialog} className="mp-catalog exhibit-sheet" onClose={()=>showDetail(null)}>{detail !== null && <><header><small>Exhibit 0{detail+1} / 07</small><button onClick={()=>showDetail(null)}>Close ×</button></header><img src={'/media/tour/'+rooms[detail][1]+'.webp'} alt=""/><h2>{rooms[detail][0]}</h2><Link to={rooms[detail][2]}>Explore {rooms[detail][0]} ↗</Link></>}</dialog>
     <dialog ref={catalog} className="mp-catalog" onClose={() => openIndex(false)}><header><i>Catalogue</i><button aria-label="Close catalogue" onClick={() => openIndex(false)}>Close ×</button></header><nav>{rooms.map(([name,, path], i) => <Link key={path} to={path}><small>0{i + 1}</small>{name}<span>↗</span></Link>)}</nav></dialog>
   </section>;
 }

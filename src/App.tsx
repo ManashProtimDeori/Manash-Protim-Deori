@@ -3,7 +3,7 @@ import { Expedition } from './components/expedition/Expedition';
 import { TourDestinations, TourPath } from './components/tour/TourPath';
 import { LifecyclePage } from './features/lifecycle/Lifecycle';
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { DataProvider, useData } from './context/DataContext';
 import { Header } from './components/layout/Header';
@@ -99,6 +99,7 @@ export const AppContent: React.FC = () => {
       {pathname !== '/' && <Header onOpenCommand={() => setCommandPaletteOpen(true)} />}
 
       {/* Main Page Canvas */}
+      {!isExpedition && !/^\/(login|studio|admin|inquiries)/.test(pathname) && <nav className="exhibition-return" aria-label="Exhibition navigation"><Link to="/">← Exhibition on the water</Link><span>{pathname.split('/')[1].replaceAll('-', ' ')}</span></nav>}
       <main id="main-content" className={isExpedition ? 'flex-1 expedition-main' : showTour ? 'flex-1 tour-main' : 'flex-1'}><Suspense fallback={<p className="p-8">Loading workspace…</p>}>
         <Routes>
           <Route path="/" element={hash && hash !== '#main-content'
