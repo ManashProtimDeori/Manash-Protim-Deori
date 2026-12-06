@@ -724,6 +724,11 @@
 .trail-sound button:hover { background: #263c30; }
 .trail-sound button:focus-visible { outline: 2px solid #eac48e; outline-offset: 3px; }
 
+@media (min-width: 921px) {
+  .trail-sound { bottom: max(64px, env(safe-area-inset-bottom)); }
+  .trail-scene-guide { bottom: 124px; }
+}
+
 .about-premium .tour-about-exhibit > .tour-object {
   grid-column: 1 / -1;
   width: min(100%, 158px);
