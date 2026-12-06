@@ -1,0 +1,258 @@
+.home-apple-shell .apple-hero {
+  gap: clamp(36px, 5vw, 72px);
+  padding-top: clamp(44px, 7vw, 104px);
+}
+
+.home-hero-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #73988d7d;
+  border-radius: clamp(20px, 3vw, 36px);
+  background: #091e1d;
+  box-shadow: 0 22px 65px #081e1e67, inset 0 1px #e4f8ea29;
+}
+
+.home-apple-shell .home-hero-frame .apple-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: clamp(28px, 4.6vw, 68px);
+  text-align: left;
+  background: radial-gradient(ellipse at 15% 0%, #23423b80, transparent 78%);
+  color: #f4faf3 !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.home-hero-frame .apple-hero-edit {
+  top: 12px;
+  right: 12px;
+}
+
+.home-hero-frame #home-title {
+  margin: 0.27em 0 0;
+  color: #f4faf3 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-size: clamp(2.45rem, 4.65vw, 5.35rem) !important;
+  font-weight: 620 !important;
+  letter-spacing: -0.068em !important;
+  line-height: 1.01 !important;
+  text-align: left;
+  text-wrap: balance;
+  white-space: normal !important;
+}
+
+.home-apple-shell .home-hero-frame .apple-kicker {
+  color: #a6dfc6 !important;
+}
+
+.home-apple-shell .home-hero-frame .apple-hero-premise {
+  max-width: 33ch;
+  margin: 0.9em 0 0;
+  color: #dceee5 !important;
+  font-size: clamp(1.08rem, 1.66vw, 1.63rem) !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.028em !important;
+}
+
+.home-apple-shell .home-hero-frame .apple-hero-tagline,
+.home-apple-shell .home-hero-frame .apple-hero-location {
+  margin-inline: 0;
+  color: #aac7bb !important;
+}
+
+.home-apple-shell .home-hero-frame .apple-hero-tagline {
+  font-size: 0.9rem !important;
+}
+
+.home-apple-shell .home-hero-frame .apple-hero-actions {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.home-apple-shell .home-hero-frame .apple-hero-actions .apple-button {
+  width: auto;
+  min-height: 44px;
+  padding-inline: 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+.home-apple-shell .home-hero-frame .apple-button-primary {
+  background: #c8f3d6;
+  color: #09251c !important;
+}
+
+.home-apple-shell .home-hero-frame .apple-button-primary:hover {
+  background: #e3fae9;
+}
+
+.home-apple-shell .home-hero-frame .apple-button-secondary {
+  background: #1d3b36;
+  border-color: #4f7167;
+  color: #f1f8f3 !important;
+}
+
+.home-apple-shell .home-hero-frame .apple-button-secondary:hover {
+  background: #2c4e46;
+}
+
+.home-apple-shell .home-hero-frame .apple-text-link {
+  width: auto;
+  min-height: 44px;
+  padding-inline: 6px;
+  color: #c8f3d6 !important;
+}
+
+.home-hero-frame :is(a, button):focus-visible {
+  outline: 2px solid #f3d0a1;
+  outline-offset: 4px;
+}
+
+.terrain-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  min-height: clamp(390px, 42vw, 630px);
+  border-inline-start: 1px solid #92c4b335;
+  background:
+    radial-gradient(ellipse at 50% 46%, #397d6650, transparent 62%),
+    radial-gradient(circle at 76% 10%, #7eb7aa26, transparent 48%),
+    #102f2c;
+}
+
+.terrain-view {
+  position: absolute;
+  inset: 0 0 36px;
+  background: center / contain no-repeat url('/media/portfolio-terrain.webp');
+}
+
+.terrain-view[data-rendering="webgl"] {
+  background: none;
+}
+
+.terrain-view canvas {
+  display: block;
+  visibility: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.terrain-view[data-rendering="webgl"] canvas {
+  visibility: visible;
+}
+
+.terrain-controls {
+  position: absolute;
+  inset: auto 0 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  margin-inline: auto;
+  color: #c4ddcf;
+  font-size: 0.75rem;
+  font-weight: 550;
+}
+
+.terrain-controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #8eb6a777;
+  border-radius: 50%;
+  background: #12332e;
+  color: #ebf6ee;
+  cursor: pointer;
+}
+
+.terrain-controls button:hover {
+  background: #2d5d4e;
+}
+
+@media (max-width: 820px) {
+  .home-hero-frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-apple-shell .home-hero-frame .apple-hero-copy {
+    padding: clamp(24px, 6vw, 44px);
+  }
+
+  .home-hero-frame #home-title {
+    font-size: clamp(2.12rem, 7.2vw, 3.65rem) !important;
+  }
+
+  .home-apple-shell .home-hero-frame .apple-hero-actions {
+    flex-direction: row;
+    margin-top: 20px;
+  }
+
+  .terrain-stage {
+    min-height: clamp(260px, 64vw, 420px);
+    border-inline-start: 0;
+    border-top: 1px solid #92c4b335;
+  }
+
+  .terrain-view {
+    bottom: 26px;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-apple-shell .home-hero-frame .apple-hero-actions {
+    gap: 8px;
+  }
+
+  .home-apple-shell .home-hero-frame .apple-hero-actions .apple-button {
+    padding-inline: 10px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .home-hero-frame {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .terrain-stage {
+    display: none;
+  }
+
+  .home-apple-shell .home-hero-frame .apple-hero-actions .apple-button {
+    border-color: LinkText;
+  }
+}
+
+@media print {
+  .terrain-stage {
+    display: none;
+  }
+
+  .home-hero-frame {
+    display: block;
+    background: white;
+    box-shadow: none;
+  }
+
+  .home-apple-shell .home-hero-frame .apple-hero-copy {
+    background: white;
+  }
+
+  .home-apple-shell .home-hero-frame .apple-hero-copy :is(#home-title, p, span) {
+    color: black !important;
+  }
+}

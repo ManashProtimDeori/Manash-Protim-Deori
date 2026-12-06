@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { EditButton } from '../editor/EditButton';
 import { InlineEditable } from '../editor/InlineEditable';
+import { TerrainStage } from './TerrainStage';
 
 const pillars = [
   { label: 'Strategy', title: 'Direction before scale', copy: 'Positioning, choices and growth priorities.', href: '/work' },
@@ -16,38 +18,39 @@ export const Hero: React.FC = () => {
 
   return (
     <section className="apple-hero wide" aria-labelledby="home-title">
-      <div className="apple-hero-glow" aria-hidden="true" />
+      <div className="home-hero-frame">
+        <div className="apple-hero-copy">
+          <div className="apple-hero-edit"><EditButton type="siteConfig" item={siteConfig} /></div>
 
-      <div className="apple-hero-copy">
-        <div className="apple-hero-edit"><EditButton type="siteConfig" item={siteConfig} /></div>
+          <span className="apple-kicker">Marketing · Analytics · AI systems</span>
 
-        <span className="apple-kicker">Marketing · Analytics · AI systems</span>
+          <h1 id="home-title">{siteConfig.name}</h1>
 
-        <h1 id="home-title">{siteConfig.name}</h1>
+          <InlineEditable
+            as="p"
+            value={siteConfig.positioning}
+            onSave={positioning => updateSiteConfig({ positioning })}
+            className="apple-hero-premise"
+          />
 
-        <InlineEditable
-          as="p"
-          value={siteConfig.positioning}
-          onSave={positioning => updateSiteConfig({ positioning })}
-          className="apple-hero-premise"
-        />
+          <p className="apple-hero-tagline">{siteConfig.tagline}</p>
 
-        <p className="apple-hero-tagline">{siteConfig.tagline}</p>
+          <div className="apple-hero-actions">
+            <Link to="/work" className="apple-button apple-button-primary">Explore work</Link>
+            <a
+              href={import.meta.env.VITE_MARKETING_INTELLIGENCE_URL || 'https://marketing-intelligence-engine.vercel.app'}
+              target="_blank"
+              rel="noreferrer"
+              className="apple-button apple-button-secondary"
+            >
+              Open intelligence <ArrowUpRight aria-hidden="true" size={15} />
+            </a>
+            <Link to="/about" className="apple-text-link">About</Link>
+          </div>
 
-        <div className="apple-hero-actions">
-          <Link to="/work" className="apple-button apple-button-primary">Explore work</Link>
-          <a
-            href={import.meta.env.VITE_MARKETING_INTELLIGENCE_URL || 'https://marketing-intelligence-engine.vercel.app'}
-            target="_blank"
-            rel="noreferrer"
-            className="apple-button apple-button-secondary"
-          >
-            Open intelligence ↗
-          </a>
-          <Link to="/about" className="apple-text-link">About</Link>
+          <p className="apple-hero-location">{siteConfig.location} · {siteConfig.openStatus}</p>
         </div>
-
-        <p className="apple-hero-location">{siteConfig.location} · {siteConfig.openStatus}</p>
+        <TerrainStage />
       </div>
 
       <div className="apple-capability-grid">
@@ -56,7 +59,7 @@ export const Hero: React.FC = () => {
             <span>{pillar.label}</span>
             <strong>{pillar.title}</strong>
             <p>{pillar.copy}</p>
-            <i aria-hidden="true">↗</i>
+            <i aria-hidden="true"><ArrowUpRight size={19} /></i>
           </Link>
         ))}
       </div>

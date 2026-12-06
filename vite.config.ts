@@ -62,6 +62,10 @@ export default defineConfig(() => {
         output: {
           manualChunks(id: string) {
             if (id.includes('node_modules')) {
+              // Keep the homepage terrain renderer out of the initial vendor bundle.
+              if (id.includes('/node_modules/three/')) {
+                return;
+              }
               if (id.includes('react-router') || id.includes('react-dom') || id.includes('/react/')) {
                 return 'vendor-react';
               }
