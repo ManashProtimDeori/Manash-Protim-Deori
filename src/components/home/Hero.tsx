@@ -4,6 +4,7 @@ import { useData } from '../../context/DataContext';
 import { EditButton } from '../editor/EditButton';
 import { InlineEditable } from '../editor/InlineEditable';
 import { TourObject } from '../tour/TourObject';
+import { TrailScene } from '../tour/TrailScene';
 
 const pillars = [
   { label: 'Strategy', title: 'Direction before scale', copy: 'Positioning, choices and growth priorities.', href: '/work', object: 'compass' },
@@ -17,35 +18,46 @@ export function Hero() {
 
   return (
     <>
-      <section className="tour-hero" aria-labelledby="home-title">
-        <picture className="tour-hero-image" aria-hidden="true">
-          <source media="(max-width: 640px)" srcSet="/media/tour/crossing-mobile.webp" />
-          <img src="/media/tour/crossing.webp" alt="" width="1536" height="1024" fetchPriority="high" />
-        </picture>
-        <div className="tour-hero-inner">
-          <div className="tour-hero-copy">
-            <span className="tour-overline">Marketing · Analytics · AI systems</span>
-            <div className="tour-hero-edit"><EditButton type="siteConfig" item={siteConfig} /></div>
-            <h1 id="home-title">{siteConfig.name}</h1>
-            <InlineEditable
-              as="p"
-              value={siteConfig.positioning}
-              onSave={positioning => updateSiteConfig({ positioning })}
-              className="tour-hero-premise"
-            />
-            <div className="tour-hero-actions">
-              <a href="#disciplines" className="tour-start">Begin the trek <ArrowDown size={17} aria-hidden="true" /></a>
-              <Link to="/work">Explore work <ArrowUpRight size={15} aria-hidden="true" /></Link>
+      <section className="trail-opening" data-trail-scene="crossing" aria-labelledby="home-title">
+        <div className="trail-frame">
+          <TrailScene scene="crossing" />
+          <div className="trail-scene-progress" aria-hidden="true" />
+        </div>
+        <div className="tour-hero">
+          <div className="tour-hero-inner">
+            <div className="tour-hero-copy">
+              <span className="tour-overline">Marketing · Analytics · AI systems</span>
+              <div className="tour-hero-edit"><EditButton type="siteConfig" item={siteConfig} /></div>
+              <h1 id="home-title">{siteConfig.name}</h1>
+              <InlineEditable
+                as="p"
+                value={siteConfig.positioning}
+                onSave={positioning => updateSiteConfig({ positioning })}
+                className="tour-hero-premise"
+              />
+              <div className="tour-hero-actions">
+                <a href="#root-crossing" className="tour-start">Begin the trek <ArrowDown size={17} aria-hidden="true" /></a>
+                <Link to="/work">Explore work <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              </div>
+              <p className="tour-hero-location">{siteConfig.location} · {siteConfig.openStatus}</p>
             </div>
-            <p className="tour-hero-location">{siteConfig.location} · {siteConfig.openStatus}</p>
+          </div>
+          <div className="tour-hero-utilities">
+            <span>{siteConfig.tagline}</span>
+            <div>
+              <a href={import.meta.env.VITE_MARKETING_INTELLIGENCE_URL || 'https://marketing-intelligence-engine.vercel.app'}
+                 target="_blank" rel="noreferrer">Open intelligence <ArrowUpRight size={14} aria-hidden="true" /></a>
+              <Link to="/about">About</Link>
+            </div>
           </div>
         </div>
-        <div className="tour-hero-utilities">
-          <span>{siteConfig.tagline}</span>
-          <div>
-            <a href={import.meta.env.VITE_MARKETING_INTELLIGENCE_URL || 'https://marketing-intelligence-engine.vercel.app'}
-               target="_blank" rel="noreferrer">Open intelligence <ArrowUpRight size={14} aria-hidden="true" /></a>
-            <Link to="/about">About</Link>
+        <div id="root-crossing" className="trail-crossing-stop">
+          <div className="trail-stage-caption">
+            <span className="tour-overline">01 / Trailhead</span>
+            <h2>Living-root crossing</h2>
+            <a href="#disciplines" className="trail-scene-link">
+              Continue to portfolio stops <ArrowDown size={16} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>

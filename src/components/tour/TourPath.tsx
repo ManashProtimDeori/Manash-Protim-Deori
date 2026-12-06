@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { TrailSound } from './TrailSound';
 
 export const stations = [
   { id: 'disciplines', label: 'Disciplines', destination: '/about' },
@@ -18,8 +19,9 @@ export function TourPath({ home }: { home: boolean }) {
     const path = rail.current;
     const main = document.getElementById('main-content');
     if (!path || !main) return;
-    const hero = home ? document.querySelector<HTMLElement>('.tour-hero') : null;
-    const landscapes = home ? Array.from(main.querySelectorAll<HTMLElement>('.tour-landscape')) : [];
+    const scenes = home ? Array.from(main.querySelectorAll<HTMLElement>('[data-trail-scene]')) : [];
+    const viewports = scenes.map(scene => scene.querySelector('.trail-frame'));
+    const header = home ? document.querySelector('header.site-header-premium') : null;
     const links = Array.from(path.querySelectorAll<HTMLAnchorElement>('[data-stop]'));
     const targets = links.map(link => document.getElementById(link.dataset.stop ?? ''));
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,23 +36,18 @@ export function TourPath({ home }: { home: boolean }) {
       const range = Math.max(1, bounds.height - view);
       path.style.setProperty('--tour-progress', String(Math.min(1, Math.max(0, -bounds.top / range))));
 
-      if (hero && !motion.matches) {
-        const depth = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / hero.offsetHeight));
-        hero.style.setProperty('--bridge-travel', `${depth * 23}%`);
-        hero.style.setProperty('--bridge-zoom', String(1 + depth * 0.23));
-      } else {
-        hero?.style.removeProperty('--bridge-travel');
-        hero?.style.removeProperty('--bridge-zoom');
-      }
-      for (const landscape of landscapes) {
+      const headerHeight = header?.getBoundingClientRect().height ?? 52;
+      for (let index = 0; index < scenes.length; index += 1) {
+        const scene = scenes[index];
         if (motion.matches) {
-          landscape.style.removeProperty('--landscape-travel');
+          scene.style.removeProperty('--trek-progress');
           continue;
         }
-        const scene = landscape.getBoundingClientRect();
-        if (scene.bottom < 0 || scene.top > view) continue;
-        const offset = (scene.top + scene.height / 2 - view / 2) / (view + scene.height);
-        landscape.style.setProperty('--landscape-travel', `${offset * 17}%`);
+        const sceneBounds = scene.getBoundingClientRect();
+        const frameHeight = viewports[index]?.getBoundingClientRect().height ?? view;
+        const distance = Math.max(1, sceneBounds.height - frameHeight);
+        const progress = Math.min(1, Math.max(0, (headerHeight - sceneBounds.top) / distance));
+        scene.style.setProperty('--trek-progress', progress.toFixed(4));
       }
 
       const active = targets.reduce((last, section, index) => (
@@ -69,6 +66,7 @@ export function TourPath({ home }: { home: boolean }) {
 
     const size = new ResizeObserver(queue);
     size.observe(main);
+    if (header) size.observe(header);
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     motion.addEventListener('change', queue);
@@ -87,13 +85,16 @@ export function TourPath({ home }: { home: boolean }) {
     <div className="tour-path" ref={rail}>
       <div className="tour-progress" aria-hidden="true" />
       {home && (
-        <nav className="tour-map" aria-label="Meghalaya trek stops">
-          {stations.map(stop => (
-            <a key={stop.id} href={'#' + stop.id} data-stop={stop.id}>
-              <span>{stop.label}</span>
-            </a>
-          ))}
-        </nav>
+        <>
+          <TrailSound />
+          <nav className="tour-map" aria-label="Meghalaya trek stops">
+            {stations.map(stop => (
+              <a key={stop.id} href={'#' + stop.id} data-stop={stop.id}>
+                <span>{stop.label}</span>
+              </a>
+            ))}
+          </nav>
+        </>
       )}
     </div>
   );

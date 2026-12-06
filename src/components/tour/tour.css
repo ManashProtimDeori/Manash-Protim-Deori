@@ -28,10 +28,7 @@
   isolation: isolate;
 }
 
-#main-content > .tour-home,
-#main-content .tour-home > .tour-hero {
-  padding: 0;
-}
+#main-content > .tour-home { padding: 0; }
 
 .tour-home > * { position: relative; }
 
@@ -45,40 +42,123 @@
   margin-inline: auto;
 }
 
-.tour-hero {
-  --bridge-travel: 0%;
-  --bridge-zoom: 1;
-  min-height: min(840px, calc(100svh - 52px));
+.trail-opening,
+.trail-passage {
+  --trail-top: 52px;
+  --trail-view: calc(100svh - var(--trail-top));
+  --trek-progress: 0;
+  isolation: isolate;
+  background: #101811;
+}
+
+#main-content .tour-home > .trail-opening {
+  display: grid;
+  grid-template: minmax(var(--trail-view), auto) minmax(314px, 82svh) / minmax(0, 1fr);
+  padding: 0;
+}
+
+.trail-passage {
+  min-height: calc(var(--trail-view) + max(260px, 70svh));
+}
+
+.trail-frame {
+  position: sticky;
+  top: var(--trail-top);
   display: grid;
   align-content: end;
-  overflow: hidden;
+  height: var(--trail-view);
+  overflow: clip;
   isolation: isolate;
-  background: #122018;
+  background: #18271c;
 }
 
-.tour-hero-image,
-.tour-hero::after {
+.trail-opening > .trail-frame {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: start;
+}
+
+.trail-camera, .trail-camera-image, .trail-mist, .trail-camera::after {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  pointer-events: none;
 }
 
-.tour-hero-image img {
+.trail-camera {
+  z-index: -1;
+  perspective: 1050px;
+  perspective-origin: var(--trail-focus-x, 50%) var(--trail-focus-y, 57%);
+  background: #18271c;
+}
+
+.trail-camera-image { margin: 0; transform-style: preserve-3d; }
+
+.trail-camera-image img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% 54%;
-  transform: translateY(var(--bridge-travel)) scale(var(--bridge-zoom));
-  transform-origin: 72% 58%;
+  object-position: var(--trail-focus-x, 50%) var(--trail-focus-y, 57%);
+  transform-origin: var(--trail-focus-x, 50%) var(--trail-focus-y, 57%);
+  transform: translate3d(
+    calc(var(--trail-pan-x, 0vw) * var(--trek-progress)),
+    calc(var(--trail-pan-y, -3vh) * var(--trek-progress)),
+    calc(var(--trail-depth, 210px) * var(--trek-progress))
+  ) scale(calc(1.02 + .24 * var(--trek-progress)));
 }
 
-.tour-hero::after {
+[data-trail-scene="crossing"] {
+  --trail-focus-x: 72%;
+  --trail-focus-y: 55%;
+  --trail-pan-x: -11vw;
+  --trail-pan-y: -3vh;
+  --trail-depth: 225px;
+}
+
+[data-trail-scene="ridge"] {
+  --trail-focus-x: 51%;
+  --trail-focus-y: 54%;
+  --trail-pan-x: 1vw;
+  --trail-pan-y: 3vh;
+  --trail-depth: 210px;
+}
+
+[data-trail-scene="summit"] {
+  --trail-focus-x: 59%;
+  --trail-focus-y: 59%;
+  --trail-pan-x: -4vw;
+  --trail-pan-y: 5vh;
+  --trail-depth: 155px;
+}
+
+.trail-camera::after {
   content: '';
   background:
-    linear-gradient(90deg,#07110de8 2%,#09140e8c 44%,#09140e1a 74%),
-    linear-gradient(0deg,#101811 0%,#1018110a 24%);
-  pointer-events: none;
+    linear-gradient(6deg,#101811 0%,#101811df 17%,#10181175 39%,transparent 66%),
+    linear-gradient(180deg,#10181166,transparent 22%);
+}
+
+.trail-opening .trail-camera::after {
+  background:
+    linear-gradient(90deg,#07110de8 2%,#09140e9a 42%,#09140e17 75%),
+    linear-gradient(0deg,#101811de 0%,#10181108 53%);
+}
+
+.trail-mist {
+  inset: -12% -18%;
+  background:
+    radial-gradient(ellipse at 66% 38%, #dae3cb58 0%, transparent 34%),
+    radial-gradient(ellipse at 29% 55%, #d0e1cf64 0%, transparent 30%);
+  opacity: calc(.07 + var(--trek-progress) * .52);
+  transform: translate(calc(14vw * var(--trek-progress)), calc(-13vh * var(--trek-progress)));
+}
+
+#main-content .tour-home .tour-hero {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  align-content: end;
+  padding: 0;
+  z-index: 1;
 }
 
 .tour-hero-inner {
@@ -542,42 +622,107 @@
 
 .tour-map a:is(:hover,:focus-visible,[aria-current]) > span { opacity: 1; }
 
-.tour-landscape {
+.trail-crossing-stop {
+  grid-area: 2 / 1;
   position: relative;
   display: grid;
   align-items: end;
-  height: clamp(230px, 42vw, 536px);
-  overflow: hidden;
-  isolation: isolate;
-  background: #1c2a20;
+  padding-bottom: max(32px, 19svh);
+  scroll-margin-top: 52px;
+  background: linear-gradient(180deg,transparent 36%,#0d160f80 66%,#101811);
 }
 
-.tour-landscape img {
+.trail-stage-caption {
+  width: min(1180px, calc(100% - clamp(36px, 11vw, 160px)));
+  margin-inline: auto;
+  padding-block: clamp(24px, 6vh, 68px);
+  color: var(--trail-ink);
+  text-shadow: 0 2px 13px #0b100dc7;
+}
+
+.trail-crossing-stop .trail-stage-caption {
+  padding-bottom: 0;
+}
+
+.trail-passage .trail-stage-caption {
+  transform: translateY(calc((1 - var(--trek-progress)) * 14px));
+}
+
+#main-content .tour-home .trail-stage-caption h2 {
+  margin-block: 5px 16px;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-size: clamp(3.4rem, 8.1vw, 8.3rem) !important;
+  line-height: .91;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.trail-stage-caption .tour-overline {
+  color: #f6deb5 !important;
+}
+
+#main-content .tour-home .trail-scene-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #f9eedc !important;
+  border-bottom: 1px solid #e9c690a6;
+  font-size: .93rem;
+  font-weight: 650;
+}
+
+#main-content .tour-home .trail-scene-link:hover {
+  color: #ffe3a9 !important;
+  border-bottom-color: currentColor;
+}
+
+.trail-scene-guide {
   position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 57%;
+  right: clamp(24px, 6vw, 88px);
+  bottom: 74px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f6ecd8;
+  font-size: .79rem;
+  font-weight: 650;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .tour-landscape img {
-    transform: translateY(var(--landscape-travel, 0%)) scale(1.18);
-  }
-}
-
-.tour-landscape::after {
+.trail-scene-progress {
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: '';
-  background: linear-gradient(0deg,#101811 0%,#10181170 23%,transparent 56%,#10181170 86%,#101811 100%);
+  inset: auto 0 0;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(var(--trek-progress));
+  background: #edca93;
 }
 
-.tour-landscape .wide { padding-bottom: clamp(28px,6vw,74px); }
-.tour-landscape .tour-overline { text-shadow: 0 1px 3px #080a08; }
+.trail-sound {
+  position: absolute;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+  pointer-events: auto;
+}
+
+.trail-sound button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 12px;
+  color: #fff2d6;
+  background: #15201bea;
+  border: 1px solid #c5a67691;
+  border-radius: 999px;
+  font-size: .76rem;
+  font-weight: 650;
+}
+
+.trail-sound button:hover { background: #263c30; }
+.trail-sound button:focus-visible { outline: 2px solid #eac48e; outline-offset: 3px; }
 
 .about-premium .tour-about-exhibit > .tour-object {
   grid-column: 1 / -1;
@@ -597,12 +742,17 @@ td .tour-object::after { display: none; }
 }
 
 @media (max-width: 640px) {
-  .tour-hero { min-height: min(720px, calc(100svh - 52px)); }
-  .tour-hero-inner { padding-block: 84px 44px; }
-  .tour-hero::after {
-    background: linear-gradient(90deg,#08120dd1,#08120d65), linear-gradient(0deg,#101811 0%,transparent 46%);
+  .tour-hero-inner { padding-block: 48px 26px; }
+  .trail-opening .trail-camera::after {
+    background: linear-gradient(90deg,#08120de3,#08120d70), linear-gradient(0deg,#101811 0%,transparent 43%);
   }
-  .tour-hero-image img { object-position: 70% 50%; }
+  [data-trail-scene="crossing"] { --trail-pan-x: -5vw; --trail-depth: 176px; }
+  #main-content .tour-home > .trail-opening {
+    grid-template-rows: minmax(var(--trail-view),auto) minmax(236px,72svh);
+  }
+  .trail-passage { min-height: calc(var(--trail-view) + max(216px,60svh)); }
+  .trail-stage-caption { padding-bottom: 70px; }
+  .trail-scene-guide { inset: auto auto 28px 18px; }
   #main-content .tour-home #home-title {
     font-size: clamp(3.55rem, 14.4vw, 5.1rem) !important;
   }
@@ -619,15 +769,24 @@ td .tour-object::after { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tour-hero-image img, .tour-sprite { transform: none !important; }
+  #main-content .tour-home > .trail-opening { grid-template-rows: minmax(var(--trail-view),auto) auto; }
+  .trail-opening > .trail-frame { height: 100%; }
+  .trail-passage { min-height: 0; }
+  .trail-frame { position: relative; top: auto; }
+  .trail-passage > .trail-frame { height: clamp(310px, 68svh, 620px); }
+  .trail-mist, .trail-scene-progress, .trail-scene-guide { display: none; }
+  .trail-camera-image img, .trail-passage .trail-stage-caption, .tour-sprite { transform: none !important; }
+  .trail-crossing-stop { padding-block: 28px; }
 }
 
 @media (forced-colors: active) {
-  .tour-hero-image, .tour-landscape img, .tour-path { display: none; }
-  :is(.tour-home,.tour-plaque,.tour-hero,.tour-landscape) { background: Canvas; color: CanvasText; }
+  .trail-camera, .tour-path { display: none; }
+  :is(.tour-home,.tour-plaque,.tour-hero,.trail-frame,.trail-opening,.trail-passage) { background: Canvas; color: CanvasText; }
   .tour-plaque { border: 1px solid CanvasText; }
 }
 
 @media print {
-  .tour-path, .tour-hero-image, .tour-landscape, .tour-object { display: none; }
+  .tour-path, .trail-camera, .trail-crossing-stop, .trail-passage, .tour-object { display: none; }
+  #main-content .tour-home > .trail-opening { display: block; }
+  .trail-opening > .trail-frame { display: none; }
 }

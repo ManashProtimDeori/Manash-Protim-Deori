@@ -6,15 +6,7 @@ import { FeaturedWork } from '../components/home/FeaturedWork';
 import { InteractiveToolsPreview } from '../components/home/InteractiveToolsPreview';
 import { SelectedWriting } from '../components/home/SelectedWriting';
 import { ClosingCta } from '../components/home/ClosingCta';
-
-function Landscape({ scene, label }: { scene: 'ridge' | 'summit'; label: string }) {
-  return (
-    <div className="tour-landscape">
-      <img src={`/media/tour/${scene}.webp`} alt="" width={1440} height={960} loading="lazy" decoding="async" />
-      <div className="wide"><span className="tour-overline">{label}</span></div>
-    </div>
-  );
-}
+import { TrailPassage } from '../components/tour/TrailScene';
 
 export function HomePage() {
   return (
@@ -26,11 +18,11 @@ export function HomePage() {
           <LifecycleCards />
           <SelectedAnalyticsWork />
         </div>
-        <Landscape scene="ridge" label="The ridge" />
+        <TrailPassage scene="ridge" />
         <MarketingDirectorOS />
         <InteractiveToolsPreview />
         <SelectedWriting />
-        <Landscape scene="summit" label="The summit" />
+        <TrailPassage scene="summit" />
         <ClosingCta />
       </div>
     </div>
