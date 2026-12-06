@@ -9,7 +9,7 @@ export const InteractiveToolsPreview: React.FC = () => {
   const preview = tools.slice(0, 4);
 
   return (
-    <section className="apple-section apple-tools-preview">
+    <section id="tools" className="apple-section apple-tools-preview tour-stop">
       <div className="wide">
         <div className="apple-section-heading">
           <div>
@@ -19,26 +19,29 @@ export const InteractiveToolsPreview: React.FC = () => {
           </div>
           <div className="apple-heading-actions">
             <EditButton type="tool" isNew label="New tool" />
-            <Link to="/tools" className="apple-text-link">Explore all tools ↗</Link>
+            <Link to="/tools" className="apple-text-link">Explore all tools <ArrowUpRight aria-hidden="true" /></Link>
           </div>
         </div>
 
         <div className="apple-tool-grid">
-          {preview.map((tool, index) => (
+          {preview.map(tool => (
             <Link
               to={'/tools/' + tool.slug}
-              className={'apple-tool-card apple-tone-' + ((index % 4) + 1)}
+              className="apple-tool-card tour-exhibit"
               key={tool.id}
             >
-              <div className="apple-tool-top">
-                <span>{tool.category}</span>
-                <small>{tool.version}</small>
-              </div>
-              <strong>{tool.name}</strong>
-              <p>{tool.description}</p>
-              <div className="apple-tool-bottom">
-                <span>{tool.status}</span>
-                <ArrowUpRight />
+
+              <div className="tour-plaque">
+                <div className="apple-tool-top">
+                  <span>{tool.category}</span>
+                  <small>{tool.version}</small>
+                </div>
+                <strong>{tool.name}</strong>
+                <p>{tool.description}</p>
+                <div className="apple-tool-bottom">
+                  <span>{tool.status}</span>
+                  <ArrowUpRight />
+                </div>
               </div>
             </Link>
           ))}

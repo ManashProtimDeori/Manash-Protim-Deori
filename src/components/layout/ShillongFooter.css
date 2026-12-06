@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #101317;
+  background: #151d15;
   color: white;
 }
 
@@ -10,18 +10,9 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(5, 10, 17, .72), rgba(5, 10, 17, .38) 65%, rgba(5, 10, 17, .62)), url("/media/shillong-sign.webp") center 85% / cover no-repeat;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .shillong-footer .shillong-footer-photo {
-    animation: shillong-footer-pan 22s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes shillong-footer-pan {
-  from { transform: scale(1.04) translateY(1%); }
-  to { transform: scale(1.09) translateY(-2%); }
+  background:
+    linear-gradient(180deg, #151d15d9, #101910b5 45%, #101910e8),
+    url("/media/tour/summit.webp") center 70% / cover no-repeat;
 }
 
 .site-footer-premium.shillong-footer .apple-footer-shell {

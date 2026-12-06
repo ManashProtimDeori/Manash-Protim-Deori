@@ -1,29 +1,33 @@
 import { LifecycleCards } from '../features/lifecycle/Lifecycle';
-import { SelectedAnalyticsWork } from '../components/home/SelectedAnalyticsWork';
-import React from 'react';
 import { Hero } from '../components/home/Hero';
-import { HomeMotionWall } from '../components/home/HomeMotionWall';
-import { useHomeCardTilt } from '../hooks/useHomeCardTilt';
+import { SelectedAnalyticsWork } from '../components/home/SelectedAnalyticsWork';
 import { MarketingDirectorOS } from '../components/home/MarketingDirectorOS';
 import { FeaturedWork } from '../components/home/FeaturedWork';
 import { InteractiveToolsPreview } from '../components/home/InteractiveToolsPreview';
 import { SelectedWriting } from '../components/home/SelectedWriting';
 import { ClosingCta } from '../components/home/ClosingCta';
+import { TrailBackdrop, TrailPassage } from '../components/tour/TrailScene';
 
-export const HomePage: React.FC = () => {
-  useHomeCardTilt();
-
+export function HomePage() {
   return (
-    <div className="home-apple-shell">
-      <HomeMotionWall />
-      <Hero />
-      <LifecycleCards />
-      <SelectedAnalyticsWork />
-      <MarketingDirectorOS />
-      <FeaturedWork />
-      <InteractiveToolsPreview />
-      <SelectedWriting />
-      <ClosingCta />
+    <div className="tour-home">
+      <TrailBackdrop />
+      <div className="trail-route">
+        <Hero />
+        <div className="tour-steps">
+          <div id="case-studies" className="tour-stop tour-cases">
+            <FeaturedWork />
+            <LifecycleCards trail />
+            <SelectedAnalyticsWork trail />
+          </div>
+          <TrailPassage scene="ridge" />
+          <MarketingDirectorOS />
+          <InteractiveToolsPreview />
+          <SelectedWriting />
+          <TrailPassage scene="summit" />
+          <ClosingCta />
+        </div>
+      </div>
     </div>
   );
-};
+}

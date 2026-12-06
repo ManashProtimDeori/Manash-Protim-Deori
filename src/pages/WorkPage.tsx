@@ -1,3 +1,4 @@
+import { TourObject } from '../components/tour/TourObject';
 import { LifecycleCards } from '../features/lifecycle/Lifecycle';
 import { SelectedAnalyticsWork } from '../components/home/SelectedAnalyticsWork';
 import { normalizeHeadline } from '../utils/headline';
@@ -135,7 +136,8 @@ export const WorkPage: React.FC = () => {
       {['All', 'Marketing', 'Automation'].includes(currentCategory) && <LifecycleCards query={searchQuery} />}
 
       {/* Featured, reproducible US SaaS acquisition assignment */}
-      <div className="mb-12 border border-amber-400/30 rounded-lg p-6 md:p-8 bg-neutral-900/40">
+      <div className="mb-12 tour-exhibit tour-featured">
+        <TourObject object="globe" /><div className="tour-plaque">
         <span className="font-mono text-[11px] tracking-wider uppercase text-amber-400">Featured commercial strategy · October 2026</span>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mt-4">
           <div className="max-w-2xl">
@@ -144,8 +146,9 @@ export const WorkPage: React.FC = () => {
           </div>
           <Link to="/work/quick-us-growth" className="shrink-0 inline-flex gap-2 items-center rounded border border-amber-400/60 px-4 py-3 text-sm text-amber-400 hover:bg-amber-400/10 transition-colors">Explore and download <ArrowUpRight size={16}/></Link>
         </div>
+        </div>
       </div>
-      <div className="mb-10 border border-amber-300/25 bg-neutral-900/55 rounded-lg px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4"><div><span className="text-[10px] font-mono tracking-widest uppercase text-amber-300">New commercial case assessment</span><h2 className="mt-2 font-semibold text-lg text-neutral-100">Quick · US B2B SaaS Growth Strategy</h2><p className="text-neutral-400 text-xs mt-1">Nine-slide decision case with auditable acquisition economics and downloadable PPT / PDF.</p></div><Link to="/work/quick-us-growth-strategy" className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200">Explore case <ArrowUpRight size={16}/></Link></div>
+      <div className="mb-10 tour-exhibit tour-featured"><TourObject object="press" /><div className="tour-plaque"><span className="text-[10px] font-mono tracking-widest uppercase text-amber-300">New commercial case assessment</span><h2 className="mt-2 font-semibold text-lg text-neutral-100">Quick · US B2B SaaS Growth Strategy</h2><p className="text-neutral-400 text-xs mt-1">Nine-slide decision case with auditable acquisition economics and downloadable PPT / PDF.</p><Link to="/work/quick-us-growth-strategy" className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200">Explore case <ArrowUpRight size={16}/></Link></div></div>
       {/* Projects Grid */}
       {filteredProjects.length === 0 ? (
         <div className="py-20 text-center rounded-xl border border-neutral-800 bg-neutral-950/40">
@@ -167,65 +170,68 @@ export const WorkPage: React.FC = () => {
           {filteredProjects.map((project, idx) => (
             <article
               key={project.id}
-              className="work-card-premium space-y-5 pt-6 flex flex-col justify-between group transition-all"
+              className="work-card-premium tour-exhibit group"
             >
-              <div className="space-y-4">
-                
-                {/* Clean Unboxed Metadata + Edit Button */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-mono text-neutral-500">
-                    <span className="text-amber-400/90 font-medium">{project.year}</span>
-                    <span aria-hidden="true" className="text-neutral-600">·</span>
-                    <span>{project.categories.join(' / ')}</span>
-                    <span aria-hidden="true" className="text-neutral-600">·</span>
-                    <span className="text-neutral-300">{project.status}</span>
+              <TourObject slug={project.slug} subject={project.title + " " + project.categories.join(" ")} />
+              <div className="tour-plaque space-y-5">
+                <div className="space-y-4">
+
+                  {/* Clean Unboxed Metadata + Edit Button */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-mono text-neutral-500">
+                      <span className="text-amber-400/90 font-medium">{project.year}</span>
+                      <span aria-hidden="true" className="text-neutral-600">·</span>
+                      <span>{project.categories.join(' / ')}</span>
+                      <span aria-hidden="true" className="text-neutral-600">·</span>
+                      <span className="text-neutral-300">{project.status}</span>
+                    </div>
+
+                    <EditButton type="project" item={project} label="Edit" />
                   </div>
 
-                  <EditButton type="project" item={project} label="Edit" />
-                </div>
+                  <h2 className="text-2xl font-bold tracking-tight text-neutral-100 dark:text-neutral-100 light:text-neutral-900 group-hover:text-amber-400 transition-colors">
+                    <Link to={`/work/${project.slug}`}>
+                      {normalizeHeadline(project.title)}
+                    </Link>
+                  </h2>
 
-                <h2 className="text-2xl font-bold tracking-tight text-neutral-100 dark:text-neutral-100 light:text-neutral-900 group-hover:text-amber-400 transition-colors">
-                  <Link to={`/work/${project.slug}`}>
-                    {normalizeHeadline(project.title)}
-                  </Link>
-                </h2>
-
-                <p className="text-sm text-neutral-300 dark:text-neutral-300 light:text-neutral-700 font-serif italic">
-                  "{project.subtitle}"
-                </p>
-
-                <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed font-sans">
-                  {project.excerpt}
-                </p>
-
-                {/* Problem Highlight Line */}
-                <div className="border-l-2 border-amber-400/50 pl-3.5 py-0.5 text-xs text-neutral-300">
-                  <span className="font-mono text-neutral-400 block mb-0.5 text-[10px] uppercase tracking-wider font-semibold">
-                    Core Bottleneck:
-                  </span>
-                  <p className="line-clamp-2">
-                    {project.problem}
+                  <p className="text-sm text-neutral-300 dark:text-neutral-300 light:text-neutral-700 font-serif italic">
+                    "{project.subtitle}"
                   </p>
+
+                  <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed font-sans">
+                    {project.excerpt}
+                  </p>
+
+                  {/* Problem Highlight Line */}
+                  <div className="border-l-2 border-amber-400/50 pl-3.5 py-0.5 text-xs text-neutral-300">
+                    <span className="font-mono text-neutral-400 block mb-0.5 text-[10px] uppercase tracking-wider font-semibold">
+                      Core Bottleneck:
+                    </span>
+                    <p className="line-clamp-2">
+                      {project.problem}
+                    </p>
+                  </div>
+
+                  {/* Technologies */}
+                  <div className="text-xs font-mono text-neutral-500">
+                    <span className="text-neutral-400">Stack:</span> {project.technologies.slice(0, 4).join(' · ')}
+                  </div>
                 </div>
 
-                {/* Technologies */}
-                <div className="text-xs font-mono text-neutral-500">
-                  <span className="text-neutral-400">Stack:</span> {project.technologies.slice(0, 4).join(' · ')}
+                <div className="pt-4 border-t border-neutral-800/40 flex items-center justify-between">
+                  <span className="text-xs font-mono text-neutral-500">
+                    Role: {project.role}
+                  </span>
+
+                  <Link
+                    to={`/work/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-200 group-hover:text-amber-400 transition-colors font-medium py-1"
+                  >
+                    <span>Explore Case Study</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-amber-400" />
+                  </Link>
                 </div>
-              </div>
-
-              <div className="pt-4 border-t border-neutral-800/40 flex items-center justify-between">
-                <span className="text-xs font-mono text-neutral-500">
-                  Role: {project.role}
-                </span>
-
-                <Link
-                  to={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-200 group-hover:text-amber-400 transition-colors font-medium py-1"
-                >
-                  <span>Explore Case Study</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-amber-400" />
-                </Link>
               </div>
             </article>
           ))}
