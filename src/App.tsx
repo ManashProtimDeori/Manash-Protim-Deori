@@ -1,7 +1,8 @@
+import { Expedition, ExpeditionEntrance } from './components/expedition/Expedition';
 import { TourDestinations, TourPath } from './components/tour/TourPath';
 import { LifecyclePage } from './features/lifecycle/Lifecycle';
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { DataProvider, useData } from './context/DataContext';
 import { Header } from './components/layout/Header';
@@ -50,19 +51,23 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 // Scroll to top automatically upon route navigation
 const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (pathname === '/trek') return;
+    const stop = pathname === '/portfolio' && hash ? document.getElementById(hash.slice(1)) : null;
+    if (stop) stop.scrollIntoView({ behavior: 'instant' });
+    else if (!hash || pathname === '/portfolio') window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   return null;
 };
 
 export const AppContent: React.FC = () => {
   const { isOwner } = useAuth();
-  const { pathname } = useLocation();
-  const isHome = pathname === '/';
+  const { pathname, hash } = useLocation();
+  const isHome = pathname === '/portfolio';
+  const isExpedition = pathname === '/' || pathname === '/trek';
   const showTour = isHome || /^\/(work|lab|tools|writing|research|about|archive|director-os|experience|uses|now|contact)(\/|$)/.test(pathname);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const { isEditMode, toggleEditMode } = useData();
@@ -93,9 +98,13 @@ export const AppContent: React.FC = () => {
       <Header onOpenCommand={() => setCommandPaletteOpen(true)} />
 
       {/* Main Page Canvas */}
-      <main id="main-content" className={showTour ? "flex-1 tour-main" : "flex-1"}><Suspense fallback={<p className="p-8">Loading workspace…</p>}>
+      <main id="main-content" className={isExpedition ? 'flex-1 expedition-main' : showTour ? 'flex-1 tour-main' : 'flex-1'}><Suspense fallback={<p className="p-8">Loading workspace…</p>}>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={hash && hash !== '#main-content'
+            ? <Navigate to={'/portfolio' + hash} replace />
+            : <ExpeditionEntrance />} />
+          <Route path="/trek" element={<Expedition />} />
+          <Route path="/portfolio" element={<HomePage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/work/canonical-competitive-strategy" element={<CanonicalStrategyLabPage />} />
           <Route path="/work/quick-us-growth-strategy" element={<QuickUSGrowthPage />} />
@@ -152,7 +161,7 @@ export const AppContent: React.FC = () => {
       <NotificationToast />
 
       {/* Intentional Footer */}
-      <Footer />
+      {pathname !== '/trek' && <Footer />}
     </div>
   );
 };
