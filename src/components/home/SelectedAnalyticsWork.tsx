@@ -57,7 +57,7 @@ const cases = [
   },
 ];
 
-export const SelectedAnalyticsWork: React.FC = () => (
+export const SelectedAnalyticsWork: React.FC<{ trail?: boolean }> = ({ trail = false }) => (
   <section id="selected-analytics-work" className="apple-section selected-analytics" aria-labelledby="selected-analytics-heading">
     <div className="wide">
       <div className="apple-section-heading selected-analytics-heading">
@@ -73,10 +73,12 @@ export const SelectedAnalyticsWork: React.FC = () => (
           const primaryPath = assetRoot + item.id + '/slide-' + primary.number + '.png';
           return (
             <article key={item.id} className="selected-analytics-card tour-exhibit">
-              <a className="selected-analytics-cover" href={primaryPath} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size slide: ' + item.title}>
-                <TourObject slug={item.id} />
-                <span className="selected-analytics-expand" aria-hidden="true"><ArrowUpRight size={15} /></span>
-              </a>
+              {!trail && (
+                <a className="selected-analytics-cover" href={primaryPath} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size slide: ' + item.title}>
+                  <TourObject slug={item.id} />
+                  <span className="selected-analytics-expand" aria-hidden="true"><ArrowUpRight size={15} /></span>
+                </a>
+              )}
               <div className="selected-analytics-body tour-plaque">
                 <span className="selected-analytics-category">{item.category}</span>
                 <h3>{item.title}</h3>
@@ -85,6 +87,11 @@ export const SelectedAnalyticsWork: React.FC = () => (
                 <a className="selected-analytics-download" href={assetRoot + item.id + '.pptx'} download>
                   <Download size={15} aria-hidden="true" /> Download PowerPoint <span>· {item.slides.length} slides</span>
                 </a>
+                {trail && (
+                  <a className="selected-analytics-slide-link" href={primaryPath} target="_blank" rel="noopener noreferrer">
+                    View case study slide <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                )}
                 <details className="selected-analytics-details">
                   <summary>{item.id === '01-media-efficiency' ? 'Compare before & after · critique' : 'View slides · methods & critique'}</summary>
                   <div className="selected-analytics-slides">

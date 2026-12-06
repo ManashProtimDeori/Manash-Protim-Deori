@@ -3,14 +3,12 @@ import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { EditButton } from '../editor/EditButton';
 import { InlineEditable } from '../editor/InlineEditable';
-import { TourObject } from '../tour/TourObject';
-import { TrailScene } from '../tour/TrailScene';
 
 const pillars = [
-  { label: 'Strategy', title: 'Direction before scale', copy: 'Positioning, choices and growth priorities.', href: '/work', object: 'compass' },
-  { label: 'Marketing', title: 'Markets into momentum', copy: 'Demand, brand and commercial systems.', href: '/work', object: 'broadcast' },
-  { label: 'Analytics', title: 'Evidence into decisions', copy: 'Measurement, economics and decision models.', href: '/tools', object: 'prism' },
-  { label: 'AI Systems', title: 'Ideas into working products', copy: 'Intelligence engines, automation and tools.', href: '/lab', object: 'processor' },
+  { label: 'Strategy', title: 'Direction before scale', copy: 'Positioning, choices and growth priorities.', href: '/work' },
+  { label: 'Marketing', title: 'Markets into momentum', copy: 'Demand, brand and commercial systems.', href: '/work' },
+  { label: 'Analytics', title: 'Evidence into decisions', copy: 'Measurement, economics and decision models.', href: '/tools' },
+  { label: 'AI Systems', title: 'Ideas into working products', copy: 'Intelligence engines, automation and tools.', href: '/lab' },
 ] as const;
 
 export function Hero() {
@@ -19,10 +17,6 @@ export function Hero() {
   return (
     <>
       <section className="trail-opening" data-trail-scene="crossing" aria-labelledby="home-title">
-        <div className="trail-frame">
-          <TrailScene scene="crossing" />
-          <div className="trail-scene-progress" aria-hidden="true" />
-        </div>
         <div className="tour-hero">
           <div className="tour-hero-inner">
             <div className="tour-hero-copy">
@@ -68,10 +62,10 @@ export function Hero() {
             <span className="tour-overline">Trailhead · Khasi Hills, Meghalaya</span>
             <h2 id="disciplines-title">Four disciplines, one practice.</h2>
           </div>
-          <div className="tour-pillar-grid">
+          <div className="trail-waypoints">
             {pillars.map(pillar => (
-              <Link to={pillar.href} className="tour-exhibit tour-pillar" key={pillar.label}>
-                <TourObject object={pillar.object} />
+              <Link to={pillar.href} className="trail-waypoint tour-pillar" key={pillar.label}>
+
                 <div className="tour-plaque">
                   <span className="tour-overline">{pillar.label}</span>
                   <h3>{pillar.title}</h3>

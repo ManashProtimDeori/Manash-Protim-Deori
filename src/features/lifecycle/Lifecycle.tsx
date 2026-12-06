@@ -7,12 +7,12 @@ import { EmailPreview } from './EmailPreview';
 import './lifecycle.css';
 
 const platforms:Platform[]=['hubspot','klaviyo'];
-export function LifecycleCards({query=''}:{query?:string}) {
+export function LifecycleCards({ query = '', trail = false }: { query?: string; trail?: boolean }) {
   const items=platforms.filter(p=>('email marketing automation lifecycle '+Object.values(cases[p]).join(' ')).toLowerCase().includes(query.trim().toLowerCase()));
   if (!items.length) return null;
   return <section className="lc-index" aria-label="Email and lifecycle marketing case studies">
     <h2>Email &amp; lifecycle marketing</h2><div>{items.map(p=><article className="tour-exhibit" key={p}>
-      <TourObject object={p === "hubspot" ? "lifecycle" : "press"} /><div className="tour-plaque">
+      {!trail && <TourObject object={p === "hubspot" ? "lifecycle" : "press"} />}<div className="tour-plaque">
       <small>{[cases[p].platform, cases[p].company].filter(Boolean).join(' · ')}</small><h3><Link to={cases[p].route}>{cases[p].title}</Link></h3><p>{cases[p].intro}</p><Link className="lc-go" to={cases[p].route}>{cases[p].action} →</Link></div>
     </article>)}</div></section>;
 }

@@ -1,4 +1,3 @@
-import { TourObject } from '../tour/TourObject';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
@@ -31,7 +30,7 @@ export const InteractiveToolsPreview: React.FC = () => {
               className="apple-tool-card tour-exhibit"
               key={tool.id}
             >
-              <TourObject slug={tool.slug} subject={tool.name} />
+
               <div className="tour-plaque">
                 <div className="apple-tool-top">
                   <span>{tool.category}</span>

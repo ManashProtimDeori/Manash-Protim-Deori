@@ -1,4 +1,3 @@
-import { TourObject } from '../tour/TourObject';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -12,7 +11,7 @@ export const ClosingCta: React.FC = () => {
     <section id="contact" className="apple-closing tour-stop">
       <div className="wide">
         <div className="apple-closing-card tour-exhibit tour-closing">
-          <TourObject object="phone" />
+
           <div className="tour-plaque">
             <div className="apple-closing-edit"><EditButton type="contact" item={contactData} label="Edit" /></div>
             <span className="apple-kicker">Start a conversation</span>

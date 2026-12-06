@@ -1,4 +1,3 @@
-import { TourObject } from '../tour/TourObject';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
@@ -7,17 +6,14 @@ const modules = [
   {
     title: 'Proof',
     description: 'Claims tied to evidence, assumptions and limitations.',
-    object: 'microscope' as const,
   },
   {
     title: 'Decisions',
     description: 'Signals translated into choices, trade-offs and action.',
-    object: 'chess' as const,
   },
   {
     title: 'Measurement',
     description: 'Marketing variables connected to commercial economics.',
-    object: 'gauge' as const,
   },
 ];
 
@@ -37,7 +33,7 @@ export const MarketingDirectorOS: React.FC = () => {
         <div className="apple-os-grid">
           {modules.map(module => (
             <Link to="/director-os" className="apple-os-card tour-exhibit" key={module.title}>
-              <TourObject object={module.object} />
+
               <div className="tour-plaque">
                 <h3>{module.title}</h3>
                 <p>{module.description}</p>

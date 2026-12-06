@@ -20,8 +20,7 @@ export function TourPath({ home }: { home: boolean }) {
     const main = document.getElementById('main-content');
     if (!path || !main) return;
     const scenes = home ? Array.from(main.querySelectorAll<HTMLElement>('[data-trail-scene]')) : [];
-    const viewports = scenes.map(scene => scene.querySelector('.trail-frame'));
-    const header = home ? document.querySelector('header.site-header-premium') : null;
+    const images = scenes.map(scene => main.querySelector<HTMLElement>(`[data-trail-image="${scene.dataset.trailScene}"]`));
     const links = Array.from(path.querySelectorAll<HTMLAnchorElement>('[data-stop]'));
     const targets = links.map(link => document.getElementById(link.dataset.stop ?? ''));
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,18 +35,16 @@ export function TourPath({ home }: { home: boolean }) {
       const range = Math.max(1, bounds.height - view);
       path.style.setProperty('--tour-progress', String(Math.min(1, Math.max(0, -bounds.top / range))));
 
-      const headerHeight = header?.getBoundingClientRect().height ?? 52;
-      for (let index = 0; index < scenes.length; index += 1) {
-        const scene = scenes[index];
-        if (motion.matches) {
-          scene.style.removeProperty('--trek-progress');
-          continue;
-        }
-        const sceneBounds = scene.getBoundingClientRect();
-        const frameHeight = viewports[index]?.getBoundingClientRect().height ?? view;
-        const distance = Math.max(1, sceneBounds.height - frameHeight);
-        const progress = Math.min(1, Math.max(0, (headerHeight - sceneBounds.top) / distance));
-        scene.style.setProperty('--trek-progress', progress.toFixed(4));
+      const starts = scenes.map(scene => scene.getBoundingClientRect().top);
+      for (let index = 0; index < starts.length; index += 1) {
+        const image = images[index];
+        if (!image) continue;
+        const top = starts[index];
+        const next = starts[index + 1] ?? bounds.bottom;
+        const progress = Math.min(1, Math.max(0, (view * 0.7 - top) / Math.max(view, next - top)));
+        const opacity = index === 0 ? 1 : Math.min(1, Math.max(0, (view * 0.79 - top) / (view * 0.6)));
+        image.style.setProperty('--trek-progress', motion.matches ? '0' : progress.toFixed(4));
+        image.style.setProperty('--trek-opacity', String(motion.matches ? Number(opacity > 0.5) : opacity));
       }
 
       const active = targets.reduce((last, section, index) => (
@@ -66,7 +63,6 @@ export function TourPath({ home }: { home: boolean }) {
 
     const size = new ResizeObserver(queue);
     size.observe(main);
-    if (header) size.observe(header);
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     motion.addEventListener('change', queue);

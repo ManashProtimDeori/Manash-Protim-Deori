@@ -1,4 +1,3 @@
-import { TourObject } from '../tour/TourObject';
 import React from 'react';
 import { normalizeHeadline } from '../../utils/headline';
 import { Link } from 'react-router-dom';
@@ -28,7 +27,7 @@ export const FeaturedWork: React.FC = () => {
         <div className="apple-work-grid">
           {featured.map(project => (
             <article className="apple-project-card tour-exhibit" key={project.id}>
-              <TourObject slug={project.slug} subject={project.title + " " + project.categories.join(" ")} />
+
               <div className="tour-plaque">
                 <div className="apple-project-meta">
                   <span>{project.year}</span>

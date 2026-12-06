@@ -1,4 +1,3 @@
-import { TourObject } from '../tour/TourObject';
 import React from 'react';
 import { normalizeHeadline } from '../../utils/headline';
 import { Link } from 'react-router-dom';
@@ -30,7 +29,7 @@ export const SelectedWriting: React.FC = () => {
         <div className="apple-writing-grid">
           {selected.map(article => (
             <article className="apple-writing-card tour-exhibit" key={article.id}>
-              <TourObject slug={article.slug} subject={article.title} fallback="notebook" />
+
               <div className="tour-plaque">
                 <div className="apple-writing-meta">
                   <span>{article.publishedAt}</span>
